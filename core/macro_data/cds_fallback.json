@@ -1,0 +1,185 @@
+{
+ "seed_updated_at": "2026-08-15T20:00:00+00:00",
+ "cds": [
+  {
+   "country": "Russia",
+   "code": "RU",
+   "cds_bp": 13775.2,
+   "tier": "HIGH"
+  },
+  {
+   "country": "Egypt",
+   "code": "EG",
+   "cds_bp": 270.2,
+   "tier": "ELEVATED"
+  },
+  {
+   "country": "Turkey",
+   "code": "TR",
+   "cds_bp": 223.6,
+   "tier": "ELEVATED"
+  },
+  {
+   "country": "Brazil",
+   "code": "BR",
+   "cds_bp": 124.2,
+   "tier": "MED"
+  },
+  {
+   "country": "South Africa",
+   "code": "ZA",
+   "cds_bp": 120.2,
+   "tier": "MED"
+  },
+  {
+   "country": "India",
+   "code": "IN",
+   "cds_bp": 87.7,
+   "tier": "LOW"
+  },
+  {
+   "country": "Indonesia",
+   "code": "ID",
+   "cds_bp": 86.3,
+   "tier": "LOW"
+  },
+  {
+   "country": "Mexico",
+   "code": "MX",
+   "cds_bp": 80.7,
+   "tier": "LOW"
+  },
+  {
+   "country": "Israel",
+   "code": "IL",
+   "cds_bp": 55.1,
+   "tier": "LOW"
+  },
+  {
+   "country": "Canada",
+   "code": "CA",
+   "cds_bp": 39.6,
+   "tier": "LOW"
+  },
+  {
+   "country": "China",
+   "code": "CN",
+   "cds_bp": 36.4,
+   "tier": "LOW"
+  },
+  {
+   "country": "United States",
+   "code": "US",
+   "cds_bp": 34.2,
+   "tier": "LOW"
+  },
+  {
+   "country": "France",
+   "code": "FR",
+   "cds_bp": 30.7,
+   "tier": "LOW"
+  },
+  {
+   "country": "Greece",
+   "code": "GR",
+   "cds_bp": 29.7,
+   "tier": "LOW"
+  },
+  {
+   "country": "Italy",
+   "code": "IT",
+   "cds_bp": 29.4,
+   "tier": "LOW"
+  },
+  {
+   "country": "Japan",
+   "code": "JP",
+   "cds_bp": 26.0,
+   "tier": "LOW"
+  },
+  {
+   "country": "South Korea",
+   "code": "KR",
+   "cds_bp": 22.4,
+   "tier": "LOW"
+  },
+  {
+   "country": "United Kingdom",
+   "code": "GB",
+   "cds_bp": 18.1,
+   "tier": "LOW"
+  },
+  {
+   "country": "Belgium",
+   "code": "BE",
+   "cds_bp": 17.1,
+   "tier": "LOW"
+  },
+  {
+   "country": "Spain",
+   "code": "ES",
+   "cds_bp": 15.8,
+   "tier": "LOW"
+  },
+  {
+   "country": "Australia",
+   "code": "AU",
+   "cds_bp": 14.6,
+   "tier": "LOW"
+  },
+  {
+   "country": "Ireland",
+   "code": "IE",
+   "cds_bp": 14.1,
+   "tier": "LOW"
+  },
+  {
+   "country": "Portugal",
+   "code": "PT",
+   "cds_bp": 13.9,
+   "tier": "LOW"
+  },
+  {
+   "country": "Finland",
+   "code": "FI",
+   "cds_bp": 10.9,
+   "tier": "LOW"
+  },
+  {
+   "country": "Austria",
+   "code": "AT",
+   "cds_bp": 10.9,
+   "tier": "LOW"
+  },
+  {
+   "country": "Denmark",
+   "code": "DK",
+   "cds_bp": 7.8,
+   "tier": "LOW"
+  },
+  {
+   "country": "Netherlands",
+   "code": "NL",
+   "cds_bp": 7.7,
+   "tier": "LOW"
+  },
+  {
+   "country": "Switzerland",
+   "code": "CH",
+   "cds_bp": 7.0,
+   "tier": "LOW"
+  },
+  {
+   "country": "Germany",
+   "code": "DE",
+   "cds_bp": 6.9,
+   "tier": "LOW"
+  },
+  {
+   "country": "Sweden",
+   "code": "SE",
+   "cds_bp": 6.7,
+   "tier": "LOW"
+  }
+ ]
+}

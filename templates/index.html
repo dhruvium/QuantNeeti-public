@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="csp-nonce" content="{{ csp_nonce }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | QuantNeeti Public</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='bsync1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css', v='radius2px1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chart-grid.css', v='labdense1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pricing-lab.css', v='radius2px1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/macro.css', v='radius2px1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/research.css', v='rs-ux1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lab-density.css', v='radius2px1') }}">
+  <style>
+    /* Dashboard-only */
+    .btn.primary {
+      background: var(--green);
+      border-color: transparent;
+    }
+    .btn.primary:hover {
+      background: var(--green-deep);
+    }
+    .btn.btn-run-model {
+      background: var(--green) !important;
+      border-color: transparent !important;
+    }
+    .btn.btn-run-model:hover {
+      background: var(--green-deep) !important;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='images/favicon-96x96.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+  <script src="{{ url_for('static', filename='js/qn-core.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/common.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/chart-grid-core.js', v='chartgrid5') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/tv-datafeed.js', v='chartgrid2') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/tv-chart.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/tv-grid-engine.js', v='chartgrid5') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js', v='ui4') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/pricing-lab.js', v='labdense1') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/macro.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/timeseries.js', v='labdense1') }}" defer></script>
+</head>
+
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-logo-container">
+              <img src="{{ url_for('static', filename='images/qn-logo-transparent.svg') }}" alt="Quant Neeti Logo" class="brand-logo-full" style="height: 26px; width: 26px;">
+              <img src="{{ url_for('static', filename='images/qn-logo-transparent.svg') }}" alt="QN" class="brand-logo-collapsed" style="height: 24px; width: 24px;">
+            </div>
+            <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Collapse sidebar">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </button>
+          </div>
+          <div class="nav">
+            <button class="nav-btn active" data-screen="dashboard" data-tooltip="Dashboard">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span class="nav-text">Dashboard</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="research" data-tooltip="Research">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M21 3L10.5 13.5"/><path d="M15 3h6v6"/></svg>
+                <span class="nav-text">Research</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="portfolio" data-tooltip="Portfolio">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 100 100" width="20" height="20"><defs><mask id="qn-portfolio-cut"><rect width="100" height="100" fill="white"/><rect x="8" y="26" width="84" height="6" fill="black"/><circle cx="22" cy="19" r="3" fill="black"/><circle cx="34" cy="19" r="3" fill="black"/><circle cx="50" cy="50" r="8.5" fill="black"/><path d="M 32 72 Q 32 58 50 58 Q 68 58 68 72 Q 68 76 64 76 L 36 76 Q 32 76 32 72 Z" fill="black"/></mask></defs><rect x="8" y="12" width="84" height="72" rx="10" fill="currentColor" mask="url(#qn-portfolio-cut)"/></svg>
+                <span class="nav-text">Portfolio</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="watchlist" data-tooltip="Watchlist">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span class="nav-text">Watchlist</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="chart" data-tooltip="Chart Grid">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6V42H42"/><path d="M14 34L22 18L32 27L42 6"/></svg>
+                <span class="nav-text">Chart</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="news" data-tooltip="News">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 7C6.44772 7 6 7.44772 6 8C6 8.55228 6.44772 9 7 9H13C13.5523 9 14 8.55228 14 8C14 7.44772 13.5523 7 13 7H7Z"/><path d="M6 12C6 11.4477 6.44772 11 7 11H13C13.5523 11 14 11.4477 14 12C14 12.5523 13.5523 13 13 13H7C6.44772 13 6 12.5523 6 12Z"/><path d="M7 15C6.44772 15 6 15.4477 6 16C6 16.5523 6.44772 17 7 17H13C13.5523 17 14 16.5523 14 16C14 15.4477 13.5523 15 13 15H7Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 21H18.375C20.3918 21 22 19.3435 22 17.3333V6.66667C22 4.65653 20.3918 3 18.375 3H5.625C3.60818 3 2 4.65653 2 6.66667V17.3333C2 19.3435 3.60818 21 5.625 21ZM5.625 5C4.74233 5 4 5.73129 4 6.66667V17.3333C4 18.2687 4.74233 19 5.625 19H14.375C15.2577 19 16 18.2687 16 17.3333V6.66667C16 5.73129 15.2577 5 14.375 5H5.625ZM18.375 19H17.6042C17.8575 18.4987 18 17.9317 18 17.3333V6.66667C18 6.06833 17.8575 5.50132 17.6042 5H18.375C19.2577 5 20 5.73129 20 6.66667V17.3333C20 18.2687 19.2577 19 18.375 19Z"/></svg>
+                <span class="nav-text">News</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="macro" data-tooltip="Macro">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span class="nav-text">Macro</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="timeseries" data-tooltip="Time Series">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="nav-text">Time Series</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="pricing" data-tooltip="Pricing Lab">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6V18"/><path d="M15 9.5C15 8.11929 13.6569 7 12 7C10.3431 7 9 8.11929 9 9.5C9 10.8807 10.3431 12 12 12C13.6569 12 15 13.1193 15 14.5C15 15.8807 13.6569 17 12 17C10.3431 17 9 15.8807 9 14.5"/></svg>
+                <span class="nav-text">Pricing Lab</span>
+              </span>
+            </button>
+            <button class="nav-btn" data-screen="strategies" data-tooltip="Backtesting">
+              <span class="nav-btn-left">
+                <svg class="nav-icon" viewBox="0 0 512 512" width="20" height="20" fill="none" stroke="currentColor" stroke-width="32" stroke-miterlimit="10"><path d="M480,145.52v221c0,13.28-13,21.72-23.63,15.35L267.5,268.8c-9.24-5.53-9.24-20.07,0-25.6l188.87-113C467,123.8,480,132.24,480,145.52Z"/><path d="M251.43,145.52v221c0,13.28-13,21.72-23.63,15.35L38.93,268.8c-9.24-5.53-9.24-20.07,0-25.6l188.87-113C238.44,123.8,251.43,132.24,251.43,145.52Z"/></svg>
+                <span class="nav-text">Backtesting</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <div class="sidebar-user-widget">
+            <button class="sidebar-user-settings-btn" id="open-settings" title="Workspace settings">
+              <svg class="sidebar-user-avatar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.26.46.4.98.42 1.51V11h.09a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <div class="sidebar-user-info">
+              <span id="account-label" class="sidebar-username">Local Workspace</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h2 id="page-title">Dashboard</h2>
+            <p id="page-subtitle">Live OHLC data, analytical risk metrics, and seeded forecast paths.</p>
+          </div>
+          <div class="topbar-actions">
+            <a class="help-icon" id="screen-help-link" href="https://www.quantneeti.com/knowledge-base/dashboard" target="_blank" rel="noopener" title="Open the guide for this page">?</a>
+          </div>
+        </header>
+
+        <section id="dashboard" class="screen active">
+          <div class="dashboard-top-grid">
+            <!-- Left Card: Instrument settings -->
+            <div class="card" id="instrument-setup-card">
+              <span class="eyebrow">Market data</span>
+              <h3>Instrument setup</h3>
+              <div class="field-grid">
+                <div class="field instrument-field">
+                  <label for="instrument-search">Select Instrument <span class="info-icon"
+                      data-tooltip="Select a stock, ETF, or cryptocurrency ticker. E.g., AAPL for US markets, RELIANCE.NS for NSE India.">ⓘ</span></label>
+                  <div class="instrument-search-wrap">
+                    <input id="instrument-search" placeholder="Search ticker or company name…" autocomplete="off" />
+                    <span class="search-icon">⌕</span>
+                    <input type="hidden" id="instrument-symbol" />
+                    <div id="instrument-dropdown" class="instrument-dropdown" hidden></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="timeframe">Time frame <span class="info-icon"
+                      data-tooltip="Interval of historical bars to fetch. Lower intervals show intraday patterns; daily/weekly show long-term trends.">ⓘ</span></label>
+                  <select id="timeframe">
+                    <option value="1d" selected>Daily</option>
+                    <option value="1h">1 Hour</option>
+                    <option value="1wk">Weekly</option>
+                    <option value="1mo">Monthly</option>
+                    <option value="5m">5 min</option>
+                    <option value="15m">15 min</option>
+                    <option value="30m">30 min</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="lookback">Lookback bars <span class="info-icon"
+                      data-tooltip="Number of historical bars to display on the chart and analyze in the quantitative models. Higher numbers provide a broader market perspective.">ⓘ</span></label>
+                  <input id="lookback" type="number" value="500" min="10" max="5000">
+                </div>
+                <div class="field">
+                  <label for="drift">Fallback drift <span class="info-icon"
+                      data-tooltip="Annualized expected return (μ) used if historical return estimates are unavailable or negative.">ⓘ</span></label>
+                  <input id="drift" type="number" value="0.10" step="0.01">
+                </div>
+                <div class="field">
+                  <label for="volatility">Fallback volatility <span class="info-icon"
+                      data-tooltip="Annualized price volatility (σ) used if historical volatility calculations are unavailable or zero.">ⓘ</span></label>
+                  <input id="volatility" type="number" value="0.28" step="0.01">
+                </div>
+                <div class="field">
+                  <label for="simulations">Simulation paths <span class="info-icon"
+                      data-tooltip="Number of Monte Carlo simulation paths to generate for the forecasting distribution.">ⓘ</span></label>
+                  <input id="simulations" type="number" value="400" min="100" step="50">
+                </div>
+                <div class="field">
+                  <label for="horizon">Forecast horizon <span class="info-icon"
+                      data-tooltip="Number of trading days into the future to project the simulated price paths.">ⓘ</span></label>
+                  <input id="horizon" type="number" value="60" min="10" step="5">
+                </div>
+              </div>
+              <div class="actions" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <button class="btn primary" id="run-dashboard">Refresh dashboard</button>
+                <span id="dashboard-last-refreshed" style="font-size: 11.5px; color: var(--muted); font-weight: 500;"></span>
+              </div>
+              <div id="dashboard-error" class="error" hidden></div>
+            </div>
+
+            <!-- Middle Card: Asset overview (profile) -->
+            <div class="card" id="asset-overview-card">
+              <span class="eyebrow">Instrument profile</span>
+              <h3>Asset overview</h3>
+              <div class="asset-identity">
+                <div class="asset-name" id="ov-name">—</div>
+                <div class="asset-badges">
+                  <span class="chip mono" id="ov-ticker">—</span>
+                  <span class="chip" id="ov-type">—</span>
+                  <span class="chip" id="ov-exchange">—</span>
+                  <span class="chip" id="ov-currency">—</span>
+                </div>
+              </div>
+              <div class="profile-list">
+                <div class="profile-row"><span>Sector</span><span class="mono" id="ov-sector">—</span></div>
+                <div class="profile-row"><span>Industry</span><span class="mono" id="ov-industry">—</span></div>
+                <div class="profile-row"><span>Market cap</span><span class="mono" id="ov-mcap">—</span></div>
+                <div class="profile-row"><span>P / E (TTM)</span><span class="mono" id="ov-pe">—</span></div>
+                <div class="profile-row"><span>Beta</span><span class="mono" id="ov-beta">—</span></div>
+                <div class="profile-row"><span>Dividend yield</span><span class="mono" id="ov-div">—</span></div>
+                <div class="profile-row"><span>Shares out.</span><span class="mono" id="ov-shares">—</span></div>
+                <div class="profile-row"><span>Avg volume</span><span class="mono" id="ov-avgvol">—</span></div>
+              </div>
+              <div class="range-block">
+                <div class="range-labels"><span class="mono" id="ov-range-low">—</span><span class="range-title">52-week range</span><span class="mono" id="ov-range-high">—</span></div>
+                <div class="range-bar empty" id="ov-range-bar"><div class="range-marker" id="ov-range-marker"></div></div>
+                <div class="note" id="ov-range-note">Run Refresh dashboard to load.</div>
+              </div>
+              <div class="research-strip" id="research-strip" hidden>
+                <div class="rs-strip-chips" id="rs-strip-chips"></div>
+                <button class="btn small" id="rs-strip-open" type="button">View full research →</button>
+              </div>
+            </div>
+
+            <!-- Right Card: Price statistics (computed on the loaded window) -->
+            <div class="card" id="asset-stats-card">
+              <span class="eyebrow">Market performance</span>
+              <h3>Price statistics</h3>
+              <div class="stats-headline">
+                <div class="value mono" id="ast-price">—</div>
+                <span class="chip change" id="ast-change">—</span>
+              </div>
+              <div class="perf-chips">
+                <div class="perf-chip"><span>1W</span><b class="mono" id="ast-r-w1">—</b></div>
+                <div class="perf-chip"><span>1M</span><b class="mono" id="ast-r-m1">—</b></div>
+                <div class="perf-chip"><span>3M</span><b class="mono" id="ast-r-m3">—</b></div>
+                <div class="perf-chip"><span>6M</span><b class="mono" id="ast-r-m6">—</b></div>
+                <div class="perf-chip"><span>YTD</span><b class="mono" id="ast-r-ytd">—</b></div>
+                <div class="perf-chip"><span>1Y</span><b class="mono" id="ast-r-y1">—</b></div>
+              </div>
+              <div class="ast-grid">
+                <div class="metric">
+                  <div class="label">Max drawdown</div>
+                  <div class="value mono" id="ast-dd">—</div>
+                  <div class="note">Loaded window.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">ATR (14)</div>
+                  <div class="value mono" id="ast-atr">—</div>
+                  <div class="note" id="ast-atr-note">Mean true range.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Avg volume (20)</div>
+                  <div class="value mono" id="ast-avgvol">—</div>
+                  <div class="note" id="ast-avgvol-note">Mean of last 20 bars.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Up bars</div>
+                  <div class="value mono" id="ast-upshare">—</div>
+                  <div class="note">Bars closing higher.</div>
+                </div>
+              </div>
+              <div class="helper-copy" id="ast-window">Select an instrument, then refresh.</div>
+            </div>
+          </div>
+
+          <div id="dashboard-empty" class="empty-state">
+            <h3>No instrument selected</h3>
+            <p>Search for an instrument above to load the dashboard.</p>
+          </div>
+
+          <!-- TradingView Advanced Chart Container -->
+          <div class="card dashboard-upper kline-chart-card" id="dashboard-chart-card" hidden>
+            <div class="chart-delay-banner" id="chart-delay-banner">
+              <span>⚠ We do not support live chart updates currently</span>
+              <button class="chart-delay-dismiss" id="chart-delay-dismiss" title="Dismiss">×</button>
+            </div>
+            <div id="tv-chart-container" style="width:100%; flex:1; min-height:0;"></div>
+          </div>
+
+          <div class="grid g-main dashboard-lower" hidden>
+            <div class="card"><span class="eyebrow">Distribution</span>
+              <h3>Terminal price histogram</h3>
+              <div id="dashboard-hist-chart" class="chart"></div>
+            </div>
+            <div class="card"><span class="eyebrow">Forecast fan</span>
+              <h3>Monte Carlo path fan</h3>
+              <div id="dashboard-forecast-chart" class="chart"></div>
+            </div>
+            <div class="card" id="metrics-viewer-card">
+              <span class="eyebrow">Metrics & Calculations</span>
+              <h3>Simulation Results</h3>
+              <div class="metrics-grid">
+                <div class="metric">
+                  <div class="label">Ticker</div>
+                  <div class="value mono" id="kpi-ticker">-</div>
+                  <div class="note">Selected instrument.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Last close</div>
+                  <div class="value mono" id="kpi-price">-</div>
+                  <div class="note">From OHLC feed.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Expected return</div>
+                  <div class="value mono" id="kpi-return">-</div>
+                  <div class="note">Forecast mean.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Probability gain</div>
+                  <div class="value mono" id="kpi-pgain">-</div>
+                  <div class="note">Terminal paths above spot.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Realized vol</div>
+                  <div class="value mono" id="kpi-vol">-</div>
+                  <div class="note">From log returns.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">VaR 5%</div>
+                  <div class="value mono" id="kpi-var">-</div>
+                  <div class="note">Simulated loss.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">CVaR 5%</div>
+                  <div class="value mono" id="kpi-cvar">-</div>
+                  <div class="note">Worst-tail average.</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Risk / reward</div>
+                  <div class="value mono" id="kpi-rr">-</div>
+                  <div class="note">Return divided by VaR.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" class="screen pl-lab" data-tier="retail">
+          <div class="pl-header">
+            <div class="pl-title-row">
+              <div class="pl-nav-group">
+                <div class="pl-cat-wrap">
+                  <select id="pl-cat-select" class="pl-cat-select" aria-label="Model category">
+                    <option value="vanilla">Vanilla</option>
+                    <option value="lattice">Lattice</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+                <div id="pricing-model-list" class="pl-model-selector-bar" role="tablist" aria-label="Pricing models"></div>
+              </div>
+              <div class="pl-header-controls">
+                <div class="pl-mode-toggle" role="radiogroup" aria-label="Pricing lab mode">
+                  <button type="button" class="pl-mode-btn active" data-tier-target="retail" role="radio" aria-checked="true">Basic</button>
+                  <button type="button" class="pl-mode-btn" data-tier-target="pro" role="radio" aria-checked="false">Advanced</button>
+                </div>
+                <div class="pl-export-menu" data-tier="pro" hidden>
+                  <button type="button" class="btn ghost sm" id="pl-export-csv">Export CSV</button>
+                  <button type="button" class="btn ghost sm" id="pl-export-json">Export JSON</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid g-pricing-lab">
+            <aside class="card pl-input-panel">
+              <div class="tabs" id="pricing-tabs" style="display:none;" aria-hidden="true"></div>
+              <div class="pl-fields-wrap">
+                <h3 id="pricing-title">Black-Scholes</h3>
+                <p id="pricing-desc">Closed-form pricing for European calls and puts.</p>
+                <div class="field-grid-3" id="pricing-fields"></div>
+              </div>
+              <div class="pl-param-overrides" data-tier="pro" hidden>
+                <details>
+                  <summary>Parameter overrides</summary>
+                  <div class="pl-override-row">
+                    <label for="pl-mc-paths">MC paths</label>
+                    <input type="number" id="pl-mc-paths" class="pricing-input" value="30000" min="5000" max="100000" step="5000" data-label="MC paths">
+                  </div>
+                  <div class="pl-override-row">
+                    <label for="pl-var-level">VaR level</label>
+                    <input type="number" id="pl-var-level" class="pricing-input" value="0.05" min="0.01" max="0.25" step="0.01" data-label="VaR level">
+                  </div>
+                </details>
+              </div>
+              <div class="actions"><button class="btn primary" id="run-pricing">Run pricing</button></div>
+              <div id="pricing-error" class="error" role="alert" hidden></div>
+            </aside>
+            <main class="grid pl-main" id="pricing-workbench">
+              <div class="pl-core-metrics">
+                <div class="pl-metrics" role="list">
+                  <div class="metric" role="listitem">
+                    <div class="label">Price</div>
+                    <div class="value mono" id="pricing-kpi-price">-</div>
+                    <div class="note">Model output.</div>
+                  </div>
+                  <div class="metric" role="listitem">
+                    <div class="label">Implied vol</div>
+                    <div class="value mono" id="pricing-kpi-iv">-</div>
+                    <div class="note">Backed out of price.</div>
+                  </div>
+                  <div class="metric" role="listitem">
+                    <div class="label">Delta</div>
+                    <div class="value mono" id="pricing-kpi-delta">-</div>
+                    <div class="note">Spot sensitivity.</div>
+                  </div>
+                  <div class="metric" role="listitem">
+                    <div class="label">Vega</div>
+                    <div class="value mono" id="pricing-kpi-vega">-</div>
+                    <div class="note">Vol sensitivity.</div>
+                  </div>
+                  <div class="metric" role="listitem" data-tier="pro" hidden>
+                    <div class="label">Gamma</div>
+                    <div class="value mono" id="pricing-kpi-gamma">-</div>
+                    <div class="note">Delta sensitivity.</div>
+                  </div>
+                  <div class="metric" role="listitem" data-tier="pro" hidden>
+                    <div class="label">Theta</div>
+                    <div class="value mono" id="pricing-kpi-theta">-</div>
+                    <div class="note">Per day.</div>
+                  </div>
+                  <div class="metric" role="listitem" data-tier="pro" hidden>
+                    <div class="label">Rho</div>
+                    <div class="value mono" id="pricing-kpi-rho">-</div>
+                    <div class="note">Per 100bp.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="pl-prob-gauges" id="pl-prob-gauges" data-tier="retail" hidden></div>
+              <div class="card pl-chart-card">
+                <span class="eyebrow">Sensitivity</span>
+                <h3>Price vs underlying</h3>
+                <div id="pricing-chart" class="chart"></div>
+              </div>
+              <div class="card pl-chart-card" data-tier="pro" hidden>
+                <span class="eyebrow">Strategy builder</span>
+                <h3>Payoff diagram</h3>
+                <div class="pl-strategy-presets" id="pl-strategy-presets"></div>
+                <div class="pl-leg-list" id="pl-leg-list"></div>
+                <div class="pl-leg-add-row"><button type="button" class="btn ghost sm" id="pl-leg-add">Add leg</button></div>
+                <div class="pl-strategy-summary" id="pl-strategy-summary" role="region" aria-label="Strategy summary"></div>
+                <div id="pl-chart-payoff" class="chart"></div>
+              </div>
+              <div class="card pl-chart-card" data-tier="pro" hidden>
+                <span class="eyebrow">Analytics</span>
+                <h3 id="pl-analytics-title">Convergence</h3>
+                <div class="pl-analytics-tabs">
+                  <button type="button" class="pl-analytics-tab active" data-chart="convergence">Convergence</button>
+                  <button type="button" class="pl-analytics-tab" data-chart="distribution">Distribution &amp; VaR</button>
+                  <button type="button" class="pl-analytics-tab" data-chart="surface">Vol surface</button>
+                </div>
+                <div id="pl-chart-convergence" class="chart"></div>
+                <div id="pl-chart-dist" class="chart" hidden></div>
+                <div id="pl-chart-surface" class="chart" hidden></div>
+              </div>
+              <div class="card pl-greeks-wrap" data-tier="pro" hidden>
+                <span class="eyebrow">Advanced</span>
+                <h3>Greeks matrix</h3>
+                <div id="pl-greeks-panel"></div>
+              </div>
+            </main>
+          </div>
+        </section>
+
+
+
+        <section id="timeseries" class="screen">
+          <!-- =================================================================== -->
+          <!-- 1. PERSISTENT UNIVERSE SYMBOL MANAGER & PREPROCESSING BAR          -->
+          <!-- =================================================================== -->
+          <div class="card ts-symbol-bar mb-4">
+            <div class="ts-bar-header">
+              <div class="ts-active-symbol-wrapper">
+                <span class="ts-primary-label">Primary Target:</span>
+                <select id="ts-primary-select" class="ts-primary-select mono"></select>
+              </div>
+
+              <!-- Header Right Controls: Side-by-Side Date Pickers -->
+              <div class="ts-header-right-controls">
+                <div class="ts-date-range-wrapper">
+                  <div class="ts-date-field-inline">
+                    <label for="ts-start-date">Start Date</label>
+                    <input type="date" id="ts-start-date" class="ts-date-input mono">
+                  </div>
+                  <div class="ts-date-field-inline">
+                    <label for="ts-end-date">End Date</label>
+                    <input type="date" id="ts-end-date" class="ts-date-input mono">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ts-bar-body">
+              <!-- Left Column: Multi-symbol Universe Input & Chips -->
+              <div class="field symbol-manager-field">
+                <label for="ts-universe-input">Universe Symbols <span class="info-icon" data-tooltip="Enter comma-separated tickers. The first symbol is automatically set as the primary target.">ⓘ</span></label>
+                <div class="symbol-input-group">
+                  <input id="ts-universe-input" type="text" value="" placeholder="Add ticker symbol...">
+                  <button class="btn small" id="ts-add-symbol-btn">+ Add</button>
+                </div>
+                <div id="ts-universe-chips" class="ts-universe-chips"></div>
+              </div>
+
+              <!-- Right Column: Preprocessing & Transformation Controls -->
+              <div class="preprocessing-grid">
+                <div class="field">
+                  <label for="ts-transform-select">Transformation</label>
+                  <select id="ts-transform-select">
+                    <option value="raw">Raw Levels (y_t)</option>
+                    <option value="diff1" selected>1st Difference (Δy_t)</option>
+                    <option value="log_return">Log Returns (ln(y_t / y_{t-1}))</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ts-scaling-select">Scaling & Standardization</label>
+                  <select id="ts-scaling-select">
+                    <option value="none" selected>None (Original Scale)</option>
+                    <option value="zscore">Z-Score Standardized (μ=0, σ=1)</option>
+                    <option value="minmax">Min-Max Scaled [0, 1]</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ts-window">Historical Lookback Window</label>
+                  <input id="ts-window" type="number" value="252" min="30" max="5000">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- 2. 6-TAB ECONOMETRICS WORKSPACE CONTAINER                          -->
+          <!-- =================================================================== -->
+          <div class="ts-workspace-container card">
+            <div class="workspace-header-row">
+              <div class="tabs ts-workspace-tabs" id="ts-tabs">
+                <button class="tab active" data-ts-tab="arima" data-ts="arima">ARIMA</button>
+                <button class="tab" data-ts-tab="garch" data-ts="garch">GARCH</button>
+                <button class="tab" data-ts-tab="cointegration" data-ts="cointegration">Cointegration</button>
+                <button class="tab" data-ts-tab="mean_reversion" data-ts="mean_reversion">Mean Reversion</button>
+                <button class="tab" data-ts-tab="regression" data-ts="regression">Regression</button>
+                <button class="tab" data-ts-tab="pca" data-ts="pca">PCA</button>
+              </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- TAB 1: ARIMA WORKSPACE                                            -->
+            <!-- ================================================================= -->
+            <div class="ts-tab-pane active" id="pane-ts-arima">
+              <div class="tab-pane-header">
+                <div>
+                  <span class="eyebrow">Time Series Model</span>
+                  <h3>ARIMA / ARIMAX Specification & Forecasting</h3>
+                </div>
+                <div class="tab-header-actions">
+                  <div class="estimation-mode-toggle">
+                    <span class="toggle-label">Estimation Engine:</span>
+                    <div class="toggle-switch-group">
+                      <button class="toggle-btn active" data-mode="frequentist" id="arima-mode-freq">Frequentist (MLE)</button>
+                      <button class="toggle-btn" data-mode="bayesian" id="arima-mode-bayes">Bayesian (MCMC)</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-run-model" id="btn-run-arima" data-model="arima">
+                    ▶ Fit ARIMA & Forecast
+                  </button>
+                </div>
+              </div>
+
+              <!-- Parameter Panel -->
+              <div class="field-grid-4 mt-3">
+                <div class="field">
+                  <label for="arima-p">AR Order (p)</label>
+                  <input id="arima-p" type="number" value="1" min="0" max="10">
+                </div>
+                <div class="field">
+                  <label for="arima-d">Diff Order (d)</label>
+                  <input id="arima-d" type="number" value="1" min="0" max="2">
+                  <small class="field-hint" id="arima-d-hint"></small>
+                </div>
+                <div class="field">
+                  <label for="arima-q">MA Order (q)</label>
+                  <input id="arima-q" type="number" value="1" min="0" max="10">
+                </div>
+                <div class="field">
+                  <label for="arima-forecast-steps">Forecast Steps (H)</label>
+                  <input id="arima-forecast-steps" type="number" value="30" min="1" max="365">
+                </div>
+              </div>
+
+              <!-- Bayesian MCMC Grid (Hidden by Default) -->
+              {% include 'lab/_mcmc_panels.html' %}<div id="backtest-progress-container" class="backtest-progress-container" hidden>
+                  <div class="progress-bar-label">
+                    <span id="backtest-progress-status">Preparing job...</span>
+                    <span id="backtest-progress-pct">0%</span>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="backtest-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+                  </div>
+                  <button class="btn small danger-btn" id="btn-cancel-backtest" style="margin-top:12px;" hidden>Cancel
+                    Job</button>
+                </div>
+
+                <div id="backtest-empty-state" class="empty-state">
+                  <h3>No backtest results yet</h3>
+                  <p>Configure parameters and click "Run Backtest" under the Rules & Settings tab to run.</p>
+                </div>
+
+                <div id="backtest-results-wrap" hidden>
+                  <!-- KPI metrics cards -->
+                  <div class="grid g4 metric-row" style="margin-top:12px;">
+                    <div class="metric">
+                      <div class="label">Total Return</div>
+                      <div class="value mono" id="backtest-kpi-return">-</div>
+                      <div class="note" id="backtest-kpi-final-equity">Final Equity: -</div>
+                    </div>
+                    <div class="metric">
+                      <div class="label">CAGR</div>
+                      <div class="value mono" id="backtest-kpi-cagr">-</div>
+                      <div class="note">Compounded growth rate.</div>
+                    </div>
+                    <div class="metric">
+                      <div class="label">Sharpe Ratio</div>
+                      <div class="value mono" id="backtest-kpi-sharpe">-</div>
+                      <div class="note">Risk-adjusted return.</div>
+                    </div>
+                    <div class="metric">
+                      <div class="label">Max Drawdown</div>
+                      <div class="value mono" id="backtest-kpi-maxdd">-</div>
+                      <div class="note">Peak-to-trough decline.</div>
+                    </div>
+                  </div>
+
+                  <div class="grid g4 metric-row" style="margin-top:12px;">
+                    <div class="metric">
+                      <div class="label">Sortino</div>
+                      <div class="value mono" id="backtest-kpi-sortino">-</div>
+                      <div class="note">Downside deviation adjustment.</div>
+                    </div>
+                    <div class="metric">
+                      <div class="label">Calmar</div>
+                      <div class="value mono" id="backtest-kpi-calmar">-</div>
+                      <div class="note">CAGR / Max Drawdown.</div>
+                    </div>
+                    <div class="metric">
+                      <div class="label">Win Rate</div>
+                      <div class="value mono" id="backtest-kpi-winrate">-</div>
+                      <div class="note" id="backtest-kpi-trades">Trades: -</div>
+                    </div>
+                    <div class="metric">
+                      <div class="label">Profit Factor</div>
+                      <div class="value mono" id="backtest-kpi-profitfactor">-</div>
+                      <div class="note">Gross Win / Gross Loss.</div>
+                    </div>
+                  </div>
+
+                  <div class="card" style="margin-top:16px;">
+                    <div class="card-header-actions">
+                      <h3>Equity Curve</h3>
+                      <div class="export-actions">
+                        <button class="btn small" id="btn-export-csv">Export CSV</button>
+                        <button class="btn small" id="btn-export-json">Export JSON</button>
+                      </div>
+                    </div>
+                    <div id="backtest-chart" class="chart"></div>
+                  </div>
+
+                  <!-- Heatmap -->
+                  <div class="card" style="margin-top:16px;">
+                    <span class="eyebrow">Heatmap</span>
+                    <h3>Monthly Returns Heatmap</h3>
+                    <div class="heatmap-container" id="backtest-heatmap-grid">
+                      <!-- Dynamically rendered monthly heatmap -->
+                    </div>
+                  </div>
+
+                  <!-- Trade Log -->
+                  <div class="card" style="margin-top:16px;">
+                    <span class="eyebrow">Trade log</span>
+                    <h3>Trades History</h3>
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Ticker</th>
+                            <th>Entry Date</th>
+                            <th>Exit Date</th>
+                            <th>Entry Price</th>
+                            <th>Exit Price</th>
+                            <th>Shares</th>
+                            <th>P&L</th>
+                            <th>P&L %</th>
+                            <th>Duration</th>
+                            <th>Exit Reason</th>
+                          </tr>
+                        </thead>
+                        <tbody id="backtest-trade-body">
+                          <!-- Trades populating here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Robustness Scorecard -->
+                  <div class="card" style="margin-top:16px;" id="backtest-robustness-card" hidden>
+                    <span class="eyebrow">Bias & Robustness</span>
+                    <h3>Robustness Scorecard</h3>
+                    <div id="backtest-robustness"></div>
+                    <p style="font-size:11px;color:var(--muted, #6b7280);margin:8px 0 0 0;">
+                      Every metric here asks "could this be luck?" —
+                      <a href="/help#bias-education">what these numbers mean</a>.
+                    </p>
+                  </div>
+
+                  <!-- Audit Log -->
+                  <div class="card" style="margin-top:16px;">
+                    <span class="eyebrow">Warnings & Audit</span>
+                    <h3>Audit Log</h3>
+                    <div class="audit-log-container" id="backtest-audit-log"
+                      style="max-height: 250px; overflow-y: auto; font-family: monospace; font-size: 11.5px;">
+                      <!-- Warnings list or audit messages -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Historical Runs -->
+              <div class="tab-pane" id="pane-historical-runs">
+                <div id="runs-empty-state" class="empty-state">
+                  <h3>No run history</h3>
+                  <p>Run a backtest to populate history.</p>
+                </div>
+                <div class="table-wrap" id="runs-table-wrap" hidden>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th id="th-run-date" style="cursor: pointer; user-select: none;">Run Date <span
+                            id="sort-direction-icon">↓</span></th>
+                        <th>Tickers</th>
+                        <th>Timeframe</th>
+                        <th>Return %</th>
+                        <th>Max DD</th>
+                        <th>Sharpe</th>
+                        <th>Win Rate</th>
+                        <th>Trades</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="runs-history-body">
+                      <!-- History rows -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </section>
+
+        <section id="portfolio" class="screen">
+          <div class="workspace-tabs" id="portfolio-tabs">
+            <button class="workspace-tab active" data-pf-tab="ledger">Ledger & Imports</button>
+            <button class="workspace-tab" data-pf-tab="performance">Performance</button>
+            <button class="workspace-tab" data-pf-tab="factors">Factor Loadings</button>
+            <button class="workspace-tab" data-pf-tab="risk">Downside Risk</button>
+            <button class="workspace-tab" data-pf-tab="attribution">Attribution</button>
+            <button class="workspace-tab" data-pf-tab="rebalance">Rebalancing Bridge</button>
+            <button class="workspace-tab" data-pf-tab="ai">AI Insights</button>
+          </div>
+
+          <!-- Always-visible intelligence strip: deterministic health score + briefing -->
+          <div id="pf-briefing-strip" class="pf-ai-strip">
+            <div class="pf-ai-score" id="pf-health-chip" title="Portfolio Health Score">
+              <span class="pf-ai-score-value" id="pf-health-score">—</span>
+              <span class="pf-ai-score-label">Health</span>
+            </div>
+            <div class="pf-ai-strip-body">
+              <div id="pf-briefing-text" class="pf-ai-briefing-text">Run a compute to see your portfolio health briefing.</div>
+              <div id="pf-briefing-meta" class="helper-copy"></div>
+            </div>
+            <button class="btn" id="pf-briefing-btn" style="flex-shrink: 0;">Generate briefing</button>
+          </div>
+
+          <!-- Tab 0: Ledger & Imports -->
+          <div class="tab-pane active" id="pf-pane-ledger">
+            <div class="grid pf-ledger-top">
+              <div class="card">
+                <span class="eyebrow">Manual entry</span>
+                <h3>Add transaction</h3>
+                <div class="field-grid-3">
+                  <div class="field"><label for="pf-tx-ticker">Ticker</label><input id="pf-tx-ticker" placeholder="SPY"></div>
+                  <div class="field"><label for="pf-tx-action">Action</label>
+                    <select id="pf-tx-action"><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
+                  </div>
+                  <div class="field"><label for="pf-tx-qty">Quantity</label><input id="pf-tx-qty" type="number" value="10" min="0" step="any"></div>
+                  <div class="field"><label for="pf-tx-price">Price</label><input id="pf-tx-price" type="number" value="100" min="0" step="any"></div>
+                  <div class="field"><label for="pf-tx-date">Date</label><input id="pf-tx-date" type="date" title="Stored as ISO YYYY-MM-DD; the picker follows your browser locale"></div>
+                  <div class="field"><label for="pf-tx-comm">Commission</label><input id="pf-tx-comm" type="number" value="0" min="0" step="any"></div>
+                </div>
+                <div class="helper-copy">Dates are stored as ISO YYYY-MM-DD (USD-denominated instruments only). The date picker follows your browser locale.</div>
+                <div class="field-grid-3" style="margin-top:12px; align-items: flex-end;">
+                  <!-- Left column: Starting capital field + buttons row -->
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="field">
+                      <label for="pf-starting-capital">Starting capital</label>
+                      <input id="pf-starting-capital" type="number" value="100000" step="1000">
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                      <button class="btn primary" id="pf-add-tx" style="padding: 4px 10px; font-size: 11.5px;">Add trade</button>
+                      <button class="btn" id="pf-save-capital" style="padding: 4px 10px; font-size: 11.5px;">Save capital</button>
+                    </div>
+                  </div>
+                  <!-- Center and Right columns (merged): CSV dropzone + Export CSV button -->
+                  <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px;">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                      <label style="margin:0; font-size:12px; font-weight:500; color:var(--text);">CSV dropzone</label>
+                      <span class="info-icon" data-tooltip="Supports Interactive Brokers, Charles Schwab, Robinhood, and generic Date/Ticker/Action/Quantity/Price CSVs.">ⓘ</span>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: flex-end; width: 100%;">
+                      <div id="pf-dropzone" class="pf-dropzone" style="flex-grow: 1; height: 86px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--line); border-radius: 6px; cursor: pointer; transition: background 0.2s; padding: 0 16px; margin: 0; min-width: 0;">
+                        <span id="pf-dropzone-label" style="color: var(--muted); text-align: center; line-height: 1.4; font-size: 11.5px; font-weight: 500;">Drop CSV here or browse</span>
+                        <input type="file" id="pf-csv-file" accept=".csv,text/csv" hidden>
+                      </div>
+                      <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0;">
+                        <button class="btn" id="pf-export-csv" style="padding: 4px 10px; font-size: 11.5px;">Export CSV</button>
+                        <div class="pf-progress" id="pf-import-progress" hidden style="width: 100px; margin: 0;">
+                          <div class="pf-progress-bar" id="pf-import-bar"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-ledger-kpis">
+                <div class="metric"><div class="label">NAV</div><div class="value mono" id="pf-kpi-nav">-</div><div class="note" id="pf-note-nav">Cash + mark-to-market.</div></div>
+                <div class="metric"><div class="label">Cash</div><div class="value mono" id="pf-kpi-cash">-</div><div class="note" id="pf-note-cash">Ledger cash balance.</div></div>
+                <div class="metric"><div class="label">Positions</div><div class="value mono" id="pf-kpi-positions">-</div><div class="note">Open holdings count.</div></div>
+              </div>
+              <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                  <span class="eyebrow">Allocation</span>
+                  <h3>Asset Allocation</h3>
+                  <div id="pf-allocation-chart" style="height: 180px; width: 100%;"></div>
+                  <div class="note" id="pf-allocation-note" style="text-align: center;">Share of NAV including cash.</div>
+                </div>
+              </div>
+            </div>
+          <!-- Broker sync: read-only import from connected brokerages -->
+          <div class="card" id="pf-broker-card" style="margin-top:14px;">
+            <span class="eyebrow" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span>Broker sync</span>
+              <button class="btn small" id="pf-broker-connect-btn">＋ Connect broker</button>
+            </span>
+            <h3>Broker connections</h3>
+            <div class="helper-copy" style="font-size:12.5px;">Import executed trades automatically. Syncs are incremental and safe to re-run - duplicates are skipped automatically.</div>
+            <div id="pf-broker-body">
+              <div class="helper-copy" style="font-size:12px;">Loading brokers…</div>
+            </div>
+          </div>
+
+          <div class="grid g2" style="margin-top:14px;">
+            <div class="card">
+              <span class="eyebrow">Holdings</span>
+              <h3>Active positions</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Ticker</th><th>Qty</th><th>Price</th><th>Value</th><th>Weight</th><th>Avg Cost</th><th>Unrlzd P&amp;L</th><th>Unrlzd %</th></tr></thead>
+                    <tbody id="pf-positions-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <span class="eyebrow">Ledger</span>
+                <h3>Transaction history</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Ticker</th>
+                        <th>Side</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Source</th>
+                        <th style="text-align: right;"><button class="btn danger-btn small" id="pf-clear-ledger" style="padding: 2px 8px; font-size: 11px;">Clear all</button></th>
+                      </tr>
+                    </thead>
+                    <tbody id="pf-tx-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 1: Performance -->
+          <div class="tab-pane" id="pf-pane-performance">
+            <div class="grid pf-perf-top">
+            <div class="pf-perf-kpis">
+              <div class="metric"><div class="label">Sharpe</div><div class="value mono" id="pf-kpi-sharpe">-</div><div class="note">Ann. risk-adjusted.</div></div>
+              <div class="metric"><div class="label">Sortino</div><div class="value mono" id="pf-kpi-sortino">-</div><div class="note">Downside-only.</div></div>
+              <div class="metric"><div class="label">Calmar</div><div class="value mono" id="pf-kpi-calmar">-</div><div class="note">Return / |MDD|.</div></div>
+              <div class="metric"><div class="label">Max DD</div><div class="value mono" id="pf-kpi-mdd">-</div><div class="note">Peak-to-trough.</div></div>
+              <div class="metric"><div class="label">Ann. Return</div><div class="value mono" id="pf-kpi-annret">-</div><div class="note" id="pf-note-annret">Compounded.</div></div>
+              <div class="metric"><div class="label">Ann. Vol</div><div class="value mono" id="pf-kpi-annvol">-</div><div class="note">Realized.</div></div>
+            </div>
+            <div class="card">
+              <div class="actions" style="justify-content:space-between;">
+                <div>
+                  <span class="eyebrow">Strategy matrix</span>
+                  <h3>Equity curve &amp; drawdown</h3>
+                </div>
+                <button class="btn primary" id="pf-run-compute">Run asynchronous compute</button>
+              </div>
+              <div id="pf-compute-status" class="helper-copy"></div>
+              <div id="pf-perf-asof" class="helper-copy"></div>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table>
+                  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+                  <tbody id="pf-metrics-body"></tbody>
+                </table>
+              </div>
+            </div>
+            </div>
+            <div class="grid g2" style="margin-top:14px;">
+              <div class="card"><span class="eyebrow">NAV</span><h3>Equity curve</h3><div id="pf-nav-chart" class="chart"></div></div>
+              <div class="card"><span class="eyebrow">Risk</span><h3>Drawdown</h3><div id="pf-dd-chart" class="chart"></div></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Factor Loadings -->
+          <div class="tab-pane" id="pf-pane-factors">
+            <div class="grid g2">
+              <div class="card">
+                <span class="eyebrow">Regressions</span>
+                <h3>Style-factor exposures (ETF proxies)</h3>
+                <div class="helper-copy">ETF-style proxies (SPY/IWM/IVE/IVW/QUAL/USMV/MTUM) — not licensed Fama-French factors. * = p&lt;0.05.</div>
+                <div class="grid g3" style="margin-bottom:12px;">
+                  <div class="metric"><div class="label">Alpha (ann)</div><div class="value mono" id="pf-kpi-alpha">-</div><div class="note" id="pf-note-alpha">Requires a well-fitting model.</div></div>
+                  <div class="metric"><div class="label">R²</div><div class="value mono" id="pf-kpi-r2">-</div></div>
+                  <div class="metric"><div class="label">Resid vol</div><div class="value mono" id="pf-kpi-resid">-</div></div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Factor</th><th>Loading</th><th>t-stat</th><th>p-value</th></tr></thead>
+                    <tbody id="pf-factor-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <span class="eyebrow">Clustering</span>
+                <h3>Correlation heatmap</h3>
+                <div id="pf-corr-chart" class="chart"></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px;">
+              <span class="eyebrow">Liquidity</span>
+              <h3>ADV limits tracker</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ticker</th><th>Qty</th><th>Notional</th><th>% ADV</th><th>Breach</th></tr></thead>
+                  <tbody id="pf-liquidity-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Downside Risk -->
+          <div class="tab-pane" id="pf-pane-risk">
+            <!-- Sandbox warning alert banner -->
+            <div id="pf-risk-sandbox-alert" style="display: none; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #e4e4e7; padding: 6px 8px; border-radius: 8px; margin-bottom: 14px; font-size: 11.5px; font-weight: 500; line-height: 1.4;">
+              ⚠️ Sandbox Mode Active: Risk metrics are calculated using custom Portfolio Value and Volatility overrides, not your active ledger holdings.
+            </div>
+
+            <div class="grid g2">
+              <div class="card">
+                <span class="eyebrow">Monte Carlo</span>
+                <h3>VaR configuration</h3>
+                <div class="field-grid-3">
+                  <div class="field"><label for="pf-risk-mode">Calculation Mode</label>
+                    <select id="pf-risk-mode">
+                      <option value="portfolio" selected>Portfolio data</option>
+                      <option value="manual">Manual sandbox</option>
+                    </select>
+                  </div>
+                  <div class="field" id="pf-manual-pv-wrap" style="display: none;"><label for="pf-manual-pv">Portfolio Value ($)</label><input id="pf-manual-pv" type="number" value="100000" step="1000"></div>
+                  <div class="field" id="pf-manual-vol-wrap" style="display: none;"><label for="pf-manual-vol">Annual Volatility</label><input id="pf-manual-vol" type="number" value="0.22" step="0.01"></div>
+                  <div class="field"><label for="pf-confidence">Confidence</label>
+                    <select id="pf-confidence"><option value="0.95">95%</option><option value="0.99">99%</option></select>
+                  </div>
+                  <div class="field"><label for="pf-horizon">Horizon (days)</label><input id="pf-horizon" type="number" value="10" min="1"></div>
+                  <div class="field"><label for="pf-mc-dist">Distribution</label>
+                    <select id="pf-mc-dist"><option value="gbm">GBM (Normal)</option><option value="student_t">Student-t</option></select>
+                  </div>
+                  <div class="field"><label for="pf-shock-equity">Equity shock</label><input id="pf-shock-equity" type="number" value="-0.08" step="0.01"></div>
+                  <div class="field"><label for="pf-shock-rate">Rate shock</label><input id="pf-shock-rate" type="number" value="0.01" step="0.005"></div>
+                </div>
+                <div class="actions"><button class="btn primary" id="pf-run-risk-compute">Recompute risk</button></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="grid g3" style="flex: 0 0 auto;">
+                  <div class="metric" style="padding: 6px 8px;"><div class="label">VaR</div><div class="value mono" id="pf-kpi-var">-</div><div class="note">Loss threshold.</div></div>
+                  <div class="metric" style="padding: 6px 8px;"><div class="label">CVaR</div><div class="value mono" id="pf-kpi-cvar">-</div><div class="note">Expected shortfall.</div></div>
+                  <div class="metric" style="padding: 6px 8px;"><div class="label">Mean P&amp;L</div><div class="value mono" id="pf-kpi-meanpnl">-</div><div class="note">Simulated mean.</div></div>
+                </div>
+                <div class="card" style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 150px; padding: 16px;">
+                  <span class="eyebrow">Distribution</span>
+                  <h3>Terminal loss histogram</h3>
+                  <div id="pf-var-chart" class="chart" style="flex: 1 1 auto; height: 160px; min-height: 100px; max-height: 200px; margin-top: 8px;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid g2" style="margin-top:14px;">
+              <div class="card" style="display: flex; flex-direction: column; min-height: 280px; padding: 16px;">
+                <span class="eyebrow">Simulation</span>
+                <h3>Monte Carlo price paths</h3>
+                <div id="pf-paths-chart" class="chart" style="flex: 1 1 auto; min-height: 240px;"></div>
+              </div>
+              <div class="card">
+                <span class="eyebrow">Macro shocks</span>
+                <h3>Historical stress table</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Scenario</th><th>Assumption</th><th>P&amp;L</th></tr></thead>
+                    <tbody id="pf-stress-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Attribution -->
+          <div class="tab-pane" id="pf-pane-attribution">
+            <div id="pf-drift-banner" class="pf-alert" hidden></div>
+            <div class="card">
+              <span class="eyebrow">Brinson-Fachler</span>
+              <h3>Allocation / selection matrix</h3>
+              <div class="helper-copy" id="pf-attrib-meta"></div>
+              <div class="grid g4" style="margin-bottom:12px;">
+                <div class="metric"><div class="label">Allocation</div><div class="value mono" id="pf-kpi-alloc">-</div></div>
+                <div class="metric"><div class="label">Selection</div><div class="value mono" id="pf-kpi-select">-</div></div>
+                <div class="metric"><div class="label">Interaction</div><div class="value mono" id="pf-kpi-interact">-</div></div>
+                <div class="metric"><div class="label">Active</div><div class="value mono" id="pf-kpi-active">-</div><div class="note">Alloc + select + interact.</div></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ticker</th><th>wₚ</th><th>wᵦ</th><th>Alloc</th><th>Select</th><th>Interact</th><th>Active</th></tr></thead>
+                  <tbody id="pf-brinson-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px;">
+              <span class="eyebrow">Live vs model</span>
+              <h3>Parameter drift tracker</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Parameter</th><th>Live (bps)</th><th>Model (bps)</th><th>Gap</th></tr></thead>
+                  <tbody id="pf-drift-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 5: Rebalancing Bridge -->
+          <div class="tab-pane" id="pf-pane-rebalance">
+            <div class="grid g2">
+              <div class="card">
+                <span class="eyebrow">Optimizer</span>
+                <h3>Target weights</h3>
+                <div class="field-grid-3">
+                  <div class="field"><label for="pf-preset">Preset</label>
+                    <select id="pf-preset">
+                      <option value="MVO">Mean-Variance (MVO)</option>
+                      <option value="Risk Parity">Risk Parity</option>
+                      <option value="Black-Litterman">Black-Litterman</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="pf-exec-slip">Execution slippage (bps)</label><input id="pf-exec-slip" type="number" value="45" step="5"></div>
+                  <div class="field"><label for="pf-live-slip">Live fill slippage (bps)</label><input id="pf-live-slip" type="number" value="45" step="5"></div>
+                </div>
+                <div class="actions">
+                  <button class="btn primary" id="pf-deploy-orders">Book Paper Orders</button>
+                  <button class="btn" id="pf-simulate-slip">Simulate Fill Slippage</button>
+                  <button class="btn" id="pf-preview-rebalance">Preview orders</button>
+                </div>
+              </div>
+              <div class="card">
+                <span class="eyebrow">Gaps</span>
+                <h3>Current vs target</h3>
+                <div class="helper-copy">Share of asset holdings (cash excluded); booking deploys residual cash.</div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Ticker</th><th>Current</th><th>Target</th><th>Gap</th></tr></thead>
+                    <tbody id="pf-gaps-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px;">
+              <span class="eyebrow">Execution</span>
+              <h3>Last rebalance orders</h3>
+              <div class="helper-copy">Simulated orders booked to your paper ledger (source “rebalance”). No real broker orders are placed.</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ticker</th><th>Side</th><th>Qty</th><th>Price</th><th>Est. cost</th></tr></thead>
+                  <tbody id="pf-orders-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+          <!-- Book Paper Orders confirmation -->
+          <div id="pf-book-confirm-backdrop" class="settings-backdrop" hidden>
+            <div class="settings-drawer settings-modal" style="max-width: 460px; height: auto; margin: auto; padding: 8px; display: flex; flex-direction: column; gap: 16px;">
+              <div class="settings-head" style="margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <h2 style="color: var(--text); font-size: 14px; margin: 0; font-weight: 700;">Book simulated orders?</h2>
+                <button class="icon-btn" id="pf-book-close" style="font-size: 16px; cursor: pointer; border: none; background: transparent; color: var(--muted); line-height: 1;">×</button>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                <p style="color: var(--muted); font-size: 12px; margin: 0; line-height: 1.5;">
+                  These are <strong>paper orders</strong> — they will be booked into your ledger with source “rebalance”. No real broker orders are placed.
+                </p>
+                <ul id="pf-book-list" style="margin: 0; padding-left: 18px; color: var(--text); font-size: 12px; line-height: 1.7;"></ul>
+                <div id="pf-book-cash" class="helper-copy" style="margin: 0;"></div>
+                <div id="pf-book-warnings" class="helper-copy" style="margin: 0;"></div>
+                <div style="display: flex; justify-content: flex-end; gap: 12px; width: 100%;">
+                  <button class="btn" id="pf-book-cancel" style="background: transparent; border: 1px solid var(--line); color: var(--text); cursor: pointer; padding: 4px 10px;">Cancel</button>
+                  <button class="btn primary" id="pf-book-confirm" style="cursor: pointer; padding: 4px 10px;">Book orders</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- Tab 6: AI Insights -->
+          <div class="tab-pane" id="pf-pane-ai">
+            <div id="pf-ai-explain" class="card" hidden style="margin-bottom: 14px;">
+              <span class="eyebrow">Explanation</span>
+              <h3 id="pf-ai-explain-title">Metric explanation</h3>
+              <p id="pf-ai-explain-plain" style="font-size: 12.5px; line-height: 1.55;"></p>
+              <ul id="pf-ai-explain-drivers" style="margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.6;"></ul>
+              <div id="pf-ai-explain-caveat" class="helper-copy" style="margin-top: 8px;"></div>
+            </div>
+
+            {% import "_ai_assist.html" as ai_assist_tpl %}
+            <div class="card">
+              <span class="eyebrow">Ask</span>
+              <h3>Portfolio chat <button type="button" class="info-icon info-wide" aria-label="About portfolio chat" data-tooltip="Answers are grounded in your latest computed analytics — the AI quotes your numbers and never trades. Educational explanations only, not investment advice.">ⓘ</button></h3>
+              {{ ai_assist_tpl.ai_assist(prefix='pfai',
+                                         placeholder='Ask about your portfolio, e.g. "What happens if AAPL falls 20%?"',
+                                         run_label='Ask',
+                                         note='Uses your plan quota or credits · explanations of your own analytics only.',
+                                         hint='The AI is reading your latest computed analytics. This usually takes a few seconds.',
+                                         rows=3) }}
+            </div>
+
+            <div class="card pf-health-flat-card" style="margin-top: 14px;">
+              <div class="pf-health-flat-header">
+                <div>
+                  <span class="eyebrow">Health score</span>
+                  <h3 style="margin-bottom: 0;">What drives your score <button type="button" class="info-icon info-wide" aria-label="About health score" data-tooltip="A 0–100 composite of five weighted areas, computed from your latest analytics — not from the AI.">ⓘ</button></h3>
+                </div>
+              </div>
+              <div class="pf-ai-subscores-grid" id="pf-ai-subscores"></div>
+            </div>
+
+            <div class="card" style="margin-top: 14px;">
+              <span class="eyebrow">What-if</span>
+              <h3>Scenario simulator <button type="button" class="info-icon info-wide" aria-label="About scenario simulator" data-tooltip="Everything is calculated by the platform's engine on your latest snapshot. Simulations never place orders or change your ledger.">ⓘ</button></h3>
+              <div class="field-grid-3" style="margin-top: 10px;">
+                <div class="field"><label for="pf-ai-sim-type">Scenario</label>
+                  <select id="pf-ai-sim-type">
+                    <option value="price_shock">Price shock on a holding</option>
+                    <option value="weight_override">Change a holding's weight</option>
+                    <option value="rebalance">Rebalance to optimizer targets</option>
+                  </select>
+                </div>
+                <div class="field" id="pf-ai-sim-ticker-wrap"><label for="pf-ai-sim-ticker">Holding</label>
+                  <select id="pf-ai-sim-ticker"></select>
+                </div>
+                <div class="field" id="pf-ai-sim-pct-wrap"><label for="pf-ai-sim-pct">Shock / target (%)</label>
+                  <input id="pf-ai-sim-pct" type="number" value="-20" step="1">
+                </div>
+                <div class="field" id="pf-ai-sim-preset-wrap" style="display: none;"><label for="pf-ai-sim-preset">Optimizer preset</label>
+                  <select id="pf-ai-sim-preset">
+                    <option value="MVO">Mean-Variance (MVO)</option>
+                    <option value="Risk Parity">Risk Parity</option>
+                    <option value="Black-Litterman">Black-Litterman</option>
+                  </select>
+                </div>
+              </div>
+              <div class="actions" style="margin-top: 8px;">
+                <button class="btn primary" id="pf-ai-run-sim">Run simulation</button>
+              </div>
+              <div id="pf-ai-sim-result" hidden style="margin-top: 12px;">
+                <div class="grid g3" id="pf-ai-sim-kpis"></div>
+                <div class="table-wrap" style="margin-top: 10px;">
+                  <table>
+                    <thead><tr><th>Ticker</th><th>Side</th><th>Qty</th><th>Price</th><th>Est. cost</th></tr></thead>
+                    <tbody id="pf-ai-orders-body"></tbody>
+                  </table>
+                </div>
+                <div id="pf-ai-sim-warnings" class="helper-copy" style="margin-top: 6px;"></div>
+                <div id="pf-ai-sim-chart" style="height: 220px; margin-top: 10px;"></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 14px;">
+              <span class="eyebrow">Attention</span>
+              <h3>Insights <button type="button" class="info-icon info-wide" aria-label="About insights" data-tooltip="Deterministic checks on your latest analytics. The AI explains them on request — it never changes your numbers.">ⓘ</button></h3>
+              <div id="pf-ai-insights" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+
+            <div class="card" style="margin-top: 14px;">
+              <span class="eyebrow">Learning simulation</span>
+              <h3>Educational recommendations <button type="button" class="info-icon info-wide" aria-label="About educational recommendations" data-tooltip="Tell the platform your goal and risk tolerance; the optimizer proposes educational target weights. Nothing is ever traded — you stay in control of every step. Not investment advice.">ⓘ</button></h3>
+              <div class="actions" style="margin-top: 8px;">
+                <button class="btn" id="pf-ai-open-profile">My risk profile</button>
+                <button class="btn primary" id="pf-ai-get-rec">Get recommendation</button>
+                <span class="helper-copy" id="pf-ai-profile-status" style="align-self: center;"></span>
+              </div>
+              <div id="pf-ai-rec-result" hidden style="margin-top: 12px;">
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Ticker</th><th>Current %</th><th>Proposed %</th></tr></thead>
+                    <tbody id="pf-ai-rec-body"></tbody>
+                  </table>
+                </div>
+                <p id="pf-ai-rec-narration" style="font-size: 12.5px; line-height: 1.55; margin-top: 10px;"></p>
+                <div id="pf-ai-rec-caveat" class="helper-copy"></div>
+                <div class="actions" style="margin-top: 10px;">
+                  <button class="btn primary" id="pf-ai-rec-open-bridge">Open in Rebalancing Bridge</button>
+                  <button class="btn" id="pf-ai-rec-export">Export CSV</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Risk-profile questionnaire -->
+            <div id="pf-ai-profile-backdrop" class="settings-backdrop" hidden>
+              <div class="settings-drawer settings-modal" style="max-width: 440px; height: auto; margin: auto; padding: 8px; display: flex; flex-direction: column; gap: 16px;">
+                <div class="settings-head" style="margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                  <h2 style="color: var(--text); font-size: 14px; margin: 0; font-weight: 700;">My risk profile</h2>
+                  <button class="icon-btn" id="pf-ai-profile-close" style="font-size: 16px; cursor: pointer; border: none; background: transparent; color: var(--muted); line-height: 1;">×</button>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                  <div class="field"><label for="pf-ai-profile-goal">Primary goal</label>
+                    <select id="pf-ai-profile-goal">
+                      <option value="growth">Growth</option>
+                      <option value="income">Income</option>
+                      <option value="preservation">Capital preservation</option>
+                      <option value="active_trading">Active trading</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="pf-ai-profile-horizon">Time horizon</label>
+                    <select id="pf-ai-profile-horizon">
+                      <option value="1-3">1–3 years</option>
+                      <option value="3-5">3–5 years</option>
+                      <option value="5-10">5–10 years</option>
+                      <option value="10+">10+ years</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="pf-ai-profile-tolerance">Risk tolerance</label>
+                    <select id="pf-ai-profile-tolerance">
+                      <option value="conservative">Conservative — smooth ride first</option>
+                      <option value="moderate">Moderate — balanced</option>
+                      <option value="growth">Growth — accept swings</option>
+                      <option value="aggressive">Aggressive — maximize upside</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="pf-ai-profile-dd">Max acceptable drawdown (%)</label>
+                    <input id="pf-ai-profile-dd" type="number" value="30" min="5" max="95" step="5">
+                  </div>
+                  <div class="field"><label for="pf-ai-profile-bench">Benchmark</label>
+                    <input id="pf-ai-profile-bench" type="text" value="SPY" maxlength="10">
+                  </div>
+                  <div class="field"><label for="pf-ai-profile-restrictions">Restrictions (comma-separated, optional)</label>
+                    <input id="pf-ai-profile-restrictions" type="text" placeholder="e.g. no crypto, no leveraged ETFs">
+                  </div>
+                  <div class="helper-copy">Your answers shape the educational simulation only — they are never shared and never trigger trades.</div>
+                  <div style="display: flex; justify-content: flex-end; gap: 12px; width: 100%;">
+                    <button class="btn" id="pf-ai-profile-cancel" style="background: transparent; border: 1px solid var(--line); color: var(--text); cursor: pointer; padding: 4px 10px;">Cancel</button>
+                    <button class="btn primary" id="pf-ai-profile-save" style="cursor: pointer; padding: 4px 10px;">Save profile</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="news" class="screen">
+          <!-- Dynamic News Ticker Banner -->
+          <div class="news-ticker-wrapper" id="news-ticker-wrapper">
+            <div class="ticker-header-badge">
+              <span class="live-dot"></span>
+              <span class="badge-text">LIVE FEED</span>
+            </div>
+            <div class="ticker-track-container">
+              <div class="ticker-track" id="news-ticker-track">
+                <!-- Loaded dynamically from JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="news-container">
+            <!-- Filter bar -->
+            <div class="news-header">
+              <div class="filter-group asset-filters">
+                <button class="filter-btn active" data-asset="all">All Assets</button>
+                <button class="filter-btn" data-asset="equities">Equities</button>
+                <button class="filter-btn" data-asset="crypto">Crypto</button>
+                <button class="filter-btn" data-asset="forex">Forex</button>
+                <button class="filter-btn" data-asset="commodities">Commodities</button>
+              </div>
+              <div class="news-right-filters">
+                <div class="filter-group region-filters">
+                  <select id="news-region-select" class="news-select">
+                    <option value="all">All Regions</option>
+                    <option value="US">United States</option>
+                    <option value="IN">India</option>
+                    <option value="EU">Europe</option>
+                    <option value="GLOBAL">Global</option>
+                  </select>
+                </div>
+                <div class="filter-group sentiment-filters" style="display: none;">
+                  <select id="news-sentiment-select" class="news-select">
+                    <option value="all">All Sentiments</option>
+                    <option value="BULLISH">Bullish</option>
+                    <option value="BEARISH">Bearish</option>
+                    <option value="NEUTRAL">Neutral</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats ribbon -->
+            <div class="news-stats-ribbon" id="news-stats-ribbon" style="display: none;">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Article list -->
+            <div id="news-list" class="news-list">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty/error state -->
+            <div id="news-empty-state" class="empty-state" hidden>
+              <p>No recent news found matching the selected filters.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="macro" class="screen">
+          <!-- Macro Economics terminal: header with inner tabs; panes rendered by static/macro.js -->
+          <div class="macro-header">
+            <div class="macro-tabs" role="tablist" aria-label="Macro views">
+              <button class="macro-tab" data-macro-tab="overview" role="tab" type="button">OVERVIEW</button>
+              <button class="macro-tab" data-macro-tab="calendar" role="tab" type="button">CALENDAR</button>
+              <button class="macro-tab" data-macro-tab="bonds" role="tab" type="button">BONDS &amp; RATES</button>
+              <button class="macro-tab" data-macro-tab="ratings" role="tab" type="button">CREDIT RATINGS</button>
+            </div>
+            <div class="macro-actions">
+              <span class="macro-live"><span class="macro-live-dot"></span>LIVE</span>
+              <span class="macro-age" id="macro-last-refreshed"></span>
+              <button class="macro-refresh-btn" id="macro-refresh" type="button" title="Refetch all macro datasets — throttled to once per minute">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="macro-panes">
+            <div class="macro-pane" id="macro-overview" data-pane="overview" role="tabpanel"></div>
+            <div class="macro-pane" id="macro-calendar" data-pane="calendar" role="tabpanel" hidden></div>
+            <div class="macro-pane" id="macro-bonds" data-pane="bonds" role="tabpanel" hidden></div>
+            <div class="macro-pane" id="macro-ratings" data-pane="ratings" role="tabpanel" hidden></div>
+          </div>
+        </section>
+
+        <section id="watchlist" class="screen">
+          <!-- TradingView ticker tape -->
+          <div class="watchlist-ticker-tape" id="wl-ticker-tape">
+            <div class="tradingview-widget-container wl-ticker-inner" id="wl-ticker-inner" style="pointer-events:none; user-select:none;">
+              <div class="tradingview-widget-container__widget"></div>
+            </div>
+          </div>
+
+          <div class="watchlist-container">
+            <!-- Asset coverage notice banner -->
+            <div class="watchlist-info-banner">
+              <span class="banner-icon">ℹ</span>
+              <span class="banner-text"><strong>Asset Coverage Notice:</strong> Currently, only US stocks, US indices, Crypto, Forex, and Commodities are available in Watchlist data feeds.</span>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="watchlist-toolbar">
+              <div class="watchlist-search-wrap instrument-search-wrap">
+                <input id="wl-search" type="text" placeholder="Add symbol…" autocomplete="off" spellcheck="false">
+                <span class="search-icon">⌕</span>
+                <div id="wl-search-dropdown" class="instrument-dropdown" hidden></div>
+              </div>
+              <div class="watchlist-toolbar-actions">
+                <span class="wl-limit-badge" id="wl-limit-badge" title="Watchlist symbol usage">0 / 15</span>
+                <button class="btn" id="wl-new-group" type="button">New group</button>
+              </div>
+            </div>
+
+            <!-- Group tabs -->
+            <div class="watchlist-groups-bar" id="wl-groups-bar" role="tablist"></div>
+
+            <!-- Content: widgets + management -->
+            <div id="wl-content" class="watchlist-content" hidden>
+              <div class="market-widget-wrapper" id="wl-quotes-wrapper">
+                <div class="name-column-shield"></div>
+                <div class="logo-shield"></div>
+                <div class="tradingview-widget-container" id="wl-quotes-container">
+                  <div class="tradingview-widget-container__widget" id="wl-quotes-widget"></div>
+                </div>
+              </div>
+
+              <div class="watchlist-side-panel">
+                <div class="card watchlist-manage-card">
+                  <div class="watchlist-manage-head">
+                    <div>
+                      <span class="eyebrow">Manage</span>
+                      <h3 id="wl-manage-title">Symbols</h3>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                      <button class="btn small" id="wl-score-all" type="button" title="Underwriting scores for this group's US-listed symbols">Score all</button>
+                      <button class="btn small" id="wl-toggle-notes" type="button">Notes</button>
+                    </div>
+                  </div>
+                  <div id="wl-symbol-list" class="watchlist-symbol-list"></div>
+                </div>
+
+                <div class="card watchlist-notes-card" id="wl-notes-card" hidden>
+                  <span class="eyebrow">Personal notes</span>
+                  <h3>Annotations</h3>
+                  <div id="wl-notes-list" class="watchlist-notes-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Empty state -->
+            <div id="wl-empty-state" class="watchlist-empty-state">
+              <div class="wl-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <h3>Start building your watchlist</h3>
+              <p>Search for any instrument above, or quick-add a popular symbol below.</p>
+              <div class="wl-quick-add" id="wl-quick-add"></div>
+            </div>
+          </div>
+
+          <!-- Custom Watchlist Modal -->
+          <div id="wl-modal-backdrop" class="wl-modal-backdrop" hidden>
+            <div class="wl-modal-card">
+              <div class="wl-modal-header">
+                <h3 id="wl-modal-title" class="wl-modal-title">New Group</h3>
+                <button id="wl-modal-close" class="wl-modal-close-btn" type="button" aria-label="Close">&times;</button>
+              </div>
+              <div class="wl-modal-body">
+                <p id="wl-modal-desc" class="wl-modal-desc" hidden></p>
+                <input id="wl-modal-input" class="wl-modal-input" type="text" placeholder="Group name" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="wl-modal-actions">
+                <button id="wl-modal-cancel" class="btn secondary" type="button">Cancel</button>
+                <button id="wl-modal-confirm" class="btn primary" type="button">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Research screen (equity underwriting workbench) -->
+        <section id="research" class="screen">
+          <div class="research-container">
+            <div class="research-toolbar">
+              <div class="research-search-wrap instrument-search-wrap">
+                <input id="rs-symbol" type="text" placeholder="Ticker — e.g. NVDA, AAPL, MSFT"
+                       autocomplete="off" spellcheck="false" maxlength="40">
+                <div id="rs-symbol-dropdown" class="instrument-dropdown" hidden></div>
+                <button class="btn green-btn" id="rs-score-btn" type="button">Score</button>
+              </div>
+              <div class="research-compare-wrap">
+                <input id="rs-compare-input" type="text" placeholder="Compare — e.g. AAPL, MSFT"
+                       autocomplete="off" spellcheck="false">
+                <button class="btn" id="rs-compare-btn" type="button">Compare</button>
+              </div>
+              <div class="rs-report-actions">
+                <button class="btn" id="rs-report-btn" type="button" hidden>Deep report · 4 credits</button>
+                <span class="helper-copy" id="rs-report-hint" hidden>Typically 1–3 minutes.</span>
+              </div>
+            </div>
+
+            <div id="rs-error" class="error" hidden></div>
+            <div id="rs-notice" class="rs-notice" hidden></div>
+            <div id="rs-loading" class="rs-loading" hidden>
+              <span class="rs-spinner" aria-hidden="true"></span>
+              <span id="rs-loading-text">Computing scorecard…</span>
+            </div>
+
+            <div id="rs-card" class="rs-card" hidden></div>
+
+            <div id="rs-compare" class="rs-compare" hidden></div>
+
+            <div id="rs-report" class="rs-report" hidden></div>
+          </div>
+        </section>
+
+      <!-- Chart grid screen (live Binance crypto charts) -->
+      {% include 'lab/_chart_grid.html' %}
+    </main>
+  </div>
+</div>
+
+  <!-- Settings panel -->
+  {% include 'lab/_settings_panel.html' %}<div id="toast-container" class="toast-container"></div>
+
+  <!-- Broker connect modal (Portfolio → Ledger & Imports) -->
+  <div class="pf-broker-modal" id="pf-broker-modal" hidden>
+    <div class="pf-broker-modal-box" role="dialog" aria-modal="true" aria-label="Connect broker">
+      <div class="pf-broker-modal-head">
+        <h3 id="pf-broker-modal-title">Connect broker</h3>
+        <button class="btn small" id="pf-broker-modal-close">✕</button>
+      </div>
+      <div class="pf-broker-modal-body">
+        <!-- Step: broker picker -->
+        <div class="pf-broker-modal-step active" id="pf-bs-picker">
+          <div class="helper-copy" style="font-size:12.5px; margin-top:0;">Choose your broker. Each connects differently — you'll authorize on the broker's own page or paste a personal key.</div>
+          <div class="pf-broker-tiles" id="pf-bs-picker-tiles"></div>
+        </div>
+        <!-- Step: Trading 212 key -->
+        <div class="pf-broker-modal-step" id="pf-bs-t212">
+          <div class="helper-copy" style="font-size:12.5px; margin-top:0;">Trading 212 uses personal API keys. Generate one in your Trading 212 app — it takes about 2 minutes.</div>
+          <ol class="pf-key-steps">
+            <li><span class="n">1</span><span>Open <b>trading212.com</b> or the app → <b>Settings</b> → <span class="path">API (Beta)</span> → <b>Generate API key</b>.</span></li>
+            <li><span class="n">2</span><span>Copy the key (and secret, if shown).</span></li>
+            <li><span class="n">3</span><span>Paste below - we validate with a test read, then store it encrypted.</span></li>
+          </ol>
+          <div class="field"><label for="pf-t212-key">Trading 212 API key</label><input id="pf-t212-key" autocomplete="off" placeholder="key…"></div>
+          <div class="field"><label for="pf-t212-secret">API secret <span style="text-transform:none; letter-spacing:0;">(optional)</span></label><input id="pf-t212-secret" type="password" autocomplete="off" placeholder="••••••••"></div>
+          <div class="pf-broker-warn">⚠️ A Trading 212 key can also place trades. We only ever read your data - orders are never placed from here.</div>
+          <div class="field"><label for="pf-t212-backfill">Import history</label>
+            <select id="pf-t212-backfill">
+              <option value="">All available history</option>
+              <option value="730">Last 2 years</option>
+              <option value="365">Last 12 months</option>
+            </select>
+          </div>
+        </div>
+        <!-- Step: IBKR Flex token -->
+        <div class="pf-broker-modal-step" id="pf-bs-ibkr">
+          <div class="helper-copy" style="font-size:12.5px; margin-top:0;">Interactive Brokers supports official read-only access via Flex Queries. You create the query once in IBKR; we fetch the history it produces.</div>
+          <ol class="pf-key-steps">
+            <li><span class="n">1</span><span>In <b>IBKR Client Portal</b> → <span class="path">Performance &amp; Reports → Flex Queries</span>.</span></li>
+            <li><span class="n">2</span><span>Create a <b>Trade Confirmation Flex Query</b> including the <b>Trades</b> section.</span></li>
+            <li><span class="n">3</span><span>Copy the <b>Flex Token</b> and <b>Query ID</b>, paste below.</span></li>
+          </ol>
+          <div class="field"><label for="pf-ibkr-token">Flex token</label><input id="pf-ibkr-token" autocomplete="off" placeholder="1798524627000"></div>
+          <div class="field"><label for="pf-ibkr-query">Query ID</label><input id="pf-ibkr-query" autocomplete="off" placeholder="784219036"></div>
+          <div class="helper-copy" style="font-size:11.5px; display:inline-flex; align-items:center; margin-top:8px;">
+            <span>🔒 Read-only access</span>
+            <span class="info-icon info-wide" data-tooltip="The Flex token is read-only by design — it only downloads the reports you configure, and you can revoke it in IBKR anytime." tabindex="0" role="button" aria-label="Access details">ⓘ</span>
+          </div>
+        </div>
+        <!-- Step: Trade Republic 2FA Session -->
+        <div class="pf-broker-modal-step" id="pf-bs-traderepublic">
+          <div class="helper-copy" style="font-size:12.5px; margin-top:0;">Connect your Trade Republic account securely using your registered phone number, PIN, and two-factor confirmation.</div>
+          <div id="pf-tr-step-creds">
+            <ol class="pf-key-steps">
+              <li><span class="n">1</span><span>Enter your phone number (e.g. <b>+49 151…</b>) and your <b>4-digit PIN</b>.</span></li>
+              <li><span class="n">2</span><span>Click <b>Request 2FA code</b> — Trade Republic will send an in-app verification or SMS.</span></li>
+            </ol>
+            <div class="field"><label for="pf-tr-phone">Phone number (international format)</label><input id="pf-tr-phone" autocomplete="tel" placeholder="+49 151 23456789"></div>
+            <div class="field"><label for="pf-tr-pin">4-Digit PIN</label><input id="pf-tr-pin" type="password" maxlength="4" autocomplete="off" placeholder="••••"></div>
+            <div class="pf-broker-warn" style="font-size:11.5px; margin-top:8px;">🔒 <b>Client Security:</b> Your PIN is used exclusively in-memory for the 2FA handshake and is never stored in our database.</div>
+            <div style="margin-top:10px;">
+              <button class="btn primary small" id="pf-tr-send-btn" type="button">Request 2FA code</button>
+            </div>
+          </div>
+          <div id="pf-tr-step-2fa" hidden style="margin-top:12px;">
+            <div class="helper-copy" style="font-size:12px; color:var(--cyan); margin-top:0;">Verification code sent! Check your Trade Republic app or SMS.</div>
+            <div class="field"><label for="pf-tr-code">4-Digit Verification Code</label><input id="pf-tr-code" maxlength="6" autocomplete="one-time-code" placeholder="1234"></div>
+            <div class="helper-copy" style="font-size:11.5px;">Once verified, your session token is encrypted at rest using AES-128.</div>
+          </div>
+        </div>
+        <!-- Step: Coinbase API Keys -->
+        <div class="pf-broker-modal-step" id="pf-bs-coinbase">
+          <div class="helper-copy" style="font-size:12.5px; margin-top:0;">Connect Coinbase via a read-only Advanced Trade API key to sync your executed fills and balances.</div>
+          <ol class="pf-key-steps">
+            <li><span class="n">1</span><span>Open <b>coinbase.com</b> → <b>Settings</b> → <b>API</b> / <b>Developer Portal</b> → <b>Create API Key</b>.</span></li>
+            <li><span class="n">2</span><span>Select <b>View / Read</b> permissions only (<span class="path">wallet:accounts:read</span>).</span></li>
+            <li><span class="n">3</span><span>Paste the API key and secret below.</span></li>
+          </ol>
+          <div class="field"><label for="pf-coinbase-key">Coinbase API Key</label><input id="pf-coinbase-key" autocomplete="off" placeholder="organizations/... or key…"></div>
+          <div class="field"><label for="pf-coinbase-secret">Coinbase API Secret</label><input id="pf-coinbase-secret" type="password" autocomplete="off" placeholder="••••••••"></div>
+          <div class="helper-copy" style="font-size:11.5px; display:inline-flex; align-items:center; margin-top:8px;">
+            <span>🔒 Read-only access</span>
+            <span class="info-icon info-wide" data-tooltip="Trade execution is strictly disabled. Only executed orders and portfolio balances are synced." tabindex="0" role="button" aria-label="Access details">ⓘ</span>
+          </div>
+        </div>
+        <!-- Step: Binance API Key & Secret -->
+        <div class="pf-broker-modal-step" id="pf-bs-binance">
+          <div class="helper-copy" style="font-size:12.5px; margin-top:0;">Connect Binance via a read-only Spot API key to sync your executed fills and balances.</div>
+          <ol class="pf-key-steps">
+            <li><span class="n">1</span><span>Log in to <b>binance.com</b> → <b>Account</b> → <b>API Management</b> → <b>Create API</b>.</span></li>
+            <li><span class="n">2</span><span>Select <b>System generated</b>. Under API restrictions, check <b>Enable Reading</b> only.</span></li>
+            <li><span class="n">3</span><span>Paste the API key and secret below.</span></li>
+          </ol>
+          <div class="field"><label for="pf-binance-key">Binance API Key</label><input id="pf-binance-key" autocomplete="off" placeholder="vmPU... or key…"></div>
+          <div class="field"><label for="pf-binance-secret">Binance API Secret</label><input id="pf-binance-secret" type="password" autocomplete="off" placeholder="••••••••"></div>
+          <div class="field" style="margin-top:8px;"><label for="pf-binance-symbols">Custom Symbols <span class="helper-copy" style="display:inline; font-size:11px;">(optional)</span></label><input id="pf-binance-symbols" autocomplete="off" placeholder="Auto-detects active balances & major pairs (or enter e.g. BTCUSDT, ETHUSDT)"></div>
+          <div class="helper-copy" style="font-size:11.5px; display:inline-flex; align-items:center; margin-top:8px;">
+            <span>🔒 Read-only access</span>
+            <span class="info-icon info-wide" data-tooltip="Trade execution is strictly disabled. Only executed orders and balances are synced." tabindex="0" role="button" aria-label="Access details">ⓘ</span>
+          </div>
+        </div>
+        <!-- Step: connecting / result -->
+        <div class="pf-broker-modal-step" id="pf-bs-status">
+          <div style="text-align:center; padding:26px 0;">
+            <div id="pf-bs-status-text" class="helper-copy" style="margin-top:0;">Connecting…</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px;">
+          <button class="btn small" id="pf-bs-back">← Back</button>
+          <span style="display:flex; gap:8px;">
+            <button class="btn small" id="pf-bs-cancel">Cancel</button>
+            <button class="btn primary small" id="pf-bs-submit">Connect</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared AI Assist component + strategy builder script -->
+  <script src="{{ url_for('static', filename='js/ai-assist.js', v='pfai1') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/strategies.js', v='labdense1') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/portfolio.js', v='bsync9') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/portfolio-ai.js', v='pfai1') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/watchlist.js', v='rs1') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/research.js', v='rs-ux1') }}" defer></script>
+<script src="{{ url_for('static', filename='js/qn-news.js', v='labdense1') }}" defer></script>
+  <script nonce="{{ csp_nonce }}">
+    // CSP-safe replacements for former inline on* handlers (script-src has
+    // no 'unsafe-inline'): TradingView widget shields + cookie-preferences
+    document.querySelectorAll('.name-column-shield, .logo-shield').forEach(el => {
+      el.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
+    });
+    const nameShield = document.querySelector('.name-column-shield');
+    if (nameShield) {
+      nameShield.addEventListener('wheel', e => {
+        window.scrollBy({ top: e.deltaY, behavior: 'auto' });
+      }, { passive: true });
+    }
+  </script>
+</body>
+
+</html>

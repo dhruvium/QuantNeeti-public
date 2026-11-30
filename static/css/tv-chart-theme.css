@@ -1,0 +1,77 @@
+/* Chart chrome overrides aligned with --panel: #18181b. */
+
+:root {
+  /* Platform chrome (header, toolbars, bottom bar, watermarks) */
+  --tv-color-platform-background: #18181b;
+  --tv-color-pane-background: #18181b;
+  --tv-color-pane-background-secondary: #18181b;
+  --tv-color-pane-border: #3f3f46;
+
+  /* Toolbar text */
+  --tv-color-toolbar-button-text: #a1a1aa;
+  --tv-color-toolbar-button-text-hover: #e4e4e7;
+  --tv-color-toolbar-button-text-active: #39b976;
+  --tv-color-toolbar-button-background-hover: rgba(255, 255, 255, 0.08);
+  --tv-color-toolbar-button-background-expanded: rgba(255, 255, 255, 0.12);
+  --tv-color-toolbar-button-background-active: rgba(255, 255, 255, 0.12);
+  --tv-color-toolbar-button-background-active-hover: rgba(255, 255, 255, 0.2);
+
+  /* Toolbar icons */
+  --tv-color-toolbar-button-icon-color: #a1a1aa;
+  --tv-color-toolbar-button-icon-hover-color: #e4e4e7;
+  --tv-color-toolbar-button-icon-active-color: #39b976;
+  --tv-color-toolbar-button-icon-disabled-color: #71717a;
+  --tv-color-toolbar-button-icon-hover-background: rgba(255, 255, 255, 0.08);
+  --tv-color-toolbar-button-icon-active-background: rgba(255, 255, 255, 0.12);
+  --tv-color-toolbar-button-icon-disabled-background: transparent;
+
+  /* Popups / dropdowns (indicators dialog, drawing-tools menus, …) */
+  --tv-color-popup-background: #1f1f22;
+  --tv-color-popup-element-text: #a1a1aa;
+  --tv-color-popup-element-text-hover: #e4e4e7;
+  --tv-color-popup-element-background-hover: rgba(255, 255, 255, 0.08);
+  --tv-color-popup-element-text-active: #39b976;
+  --tv-color-popup-element-background-active: rgba(57, 185, 118, 0.12);
+  --tv-color-popup-element-toolbox-text: #a1a1aa;
+  --tv-color-popup-element-toolbox-text-hover: #e4e4e7;
+  --tv-color-popup-element-toolbox-background-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* Light theme — the widget's custom CSS is static, so the light variant is
+   driven by the charting library's own theme class on the iframe's <html>
+   (documented TV CL convention), with a body.light fallback for the rare
+   embedded case. One file serves the dashboard chart and every chart-grid
+   cell (they share this custom_css_url). */
+html.theme-light,
+body.light {
+  --tv-color-platform-background: #ffffff;
+  --tv-color-pane-background: #ffffff;
+  --tv-color-pane-background-secondary: #f4f4f5;
+  --tv-color-pane-border: #e4e4e7;
+
+  --tv-color-toolbar-button-text: #52525b;
+  --tv-color-toolbar-button-text-hover: #18181b;
+  --tv-color-toolbar-button-text-active: #1b7a48;
+  --tv-color-toolbar-button-background-hover: rgba(0, 0, 0, 0.06);
+  --tv-color-toolbar-button-background-expanded: rgba(0, 0, 0, 0.08);
+  --tv-color-toolbar-button-background-active: rgba(0, 0, 0, 0.08);
+  --tv-color-toolbar-button-background-active-hover: rgba(0, 0, 0, 0.12);
+
+  --tv-color-toolbar-button-icon-color: #52525b;
+  --tv-color-toolbar-button-icon-hover-color: #18181b;
+  --tv-color-toolbar-button-icon-active-color: #1b7a48;
+  --tv-color-toolbar-button-icon-disabled-color: #a1a1aa;
+  --tv-color-toolbar-button-icon-hover-background: rgba(0, 0, 0, 0.06);
+  --tv-color-toolbar-button-icon-active-background: rgba(0, 0, 0, 0.08);
+  --tv-color-toolbar-button-icon-disabled-background: transparent;
+
+  --tv-color-popup-background: #fafafa;
+  --tv-color-popup-element-text: #52525b;
+  --tv-color-popup-element-text-hover: #18181b;
+  --tv-color-popup-element-background-hover: rgba(0, 0, 0, 0.06);
+  --tv-color-popup-element-text-active: #1b7a48;
+  --tv-color-popup-element-background-active: rgba(27, 122, 72, 0.12);
+  --tv-color-popup-element-toolbox-text: #52525b;
+  --tv-color-popup-element-toolbox-text-hover: #18181b;
+  --tv-color-popup-element-toolbox-background-hover: rgba(0, 0, 0, 0.06);
+}

@@ -1,0 +1,913 @@
+<div class="mcmc-config-panel hidden" id="arima-mcmc-panel">
+                <span class="eyebrow text-violet">Bayesian PyMC / MCMC Configuration</span>
+                <div class="field-grid-4 mt-2">
+                  <div class="field">
+                    <label for="arima-prior-dist">Prior Distribution</label>
+                    <select id="arima-prior-dist">
+                      <option value="normal">Normal (Gaussian)</option>
+                      <option value="student_t">Student-t</option>
+                      <option value="uniform">Uniform</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="arima-prior-mean">Prior Mean (μ₀)</label>
+                    <input id="arima-prior-mean" type="number" value="0.00" step="0.05">
+                  </div>
+                  <div class="field">
+                    <label for="arima-prior-std">Prior Std (σ₀)</label>
+                    <input id="arima-prior-std" type="number" value="1.00" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="arima-mcmc-iter">MCMC Samples / Iterations</label>
+                    <input id="arima-mcmc-iter" type="number" value="2000" step="500">
+                  </div>
+                  <div class="field">
+                    <label for="arima-mcmc-warmup">Warmup Steps</label>
+                    <input id="arima-mcmc-warmup" type="number" value="1000" step="100">
+                  </div>
+                  <div class="field">
+                    <label for="arima-mcmc-chains">Chains Count</label>
+                    <input id="arima-mcmc-chains" type="number" value="4" min="1" max="8">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic KPI Metrics Grid -->
+              <div class="grid g4 metrics-grid mt-4">
+                <div class="metric">
+                  <div class="label">Forecast (H+1)</div>
+                  <div class="value mono text-cyan" id="arima-kpi-forecast">-</div>
+                  <div class="note">95% CI: <span id="arima-kpi-ci">-</span></div>
+                </div>
+                <div class="metric">
+                  <div class="label">AIC</div>
+                  <div class="value mono" id="arima-kpi-aic">-</div>
+                  <div class="note">Akaike Info Criterion</div>
+                </div>
+                <div class="metric">
+                  <div class="label">BIC</div>
+                  <div class="value mono" id="arima-kpi-bic">-</div>
+                  <div class="note">Bayesian Info Criterion</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Log-Likelihood</div>
+                  <div class="value mono" id="arima-kpi-loglik">-</div>
+                  <div class="note">Log Likelihood Score</div>
+                </div>
+              </div>
+
+              <!-- Hypothesis Diagnostics Table -->
+              <div class="table-wrap mt-4">
+                <table class="diagnostics-table">
+                  <thead>
+                    <tr>
+                      <th>Diagnostic Test</th>
+                      <th>Null Hypothesis (H₀)</th>
+                      <th>Statistic</th>
+                      <th>P-Value</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="arima-tests-tbody">
+                    <tr>
+                      <td>Augmented Dickey-Fuller (ADF)</td>
+                      <td>Unit root present (non-stationary)</td>
+                      <td class="mono" id="arima-adf-stat">-</td>
+                      <td class="mono" id="arima-adf-pval">-</td>
+                      <td><span class="badge badge-pass" id="arima-adf-verdict">Stationary</span></td>
+                    </tr>
+                    <tr>
+                      <td>KPSS Test</td>
+                      <td>Series is trend-stationary</td>
+                      <td class="mono" id="arima-kpss-stat">-</td>
+                      <td class="mono" id="arima-kpss-pval">-</td>
+                      <td><span class="badge badge-pass" id="arima-kpss-verdict">Stationary</span></td>
+                    </tr>
+                    <tr>
+                      <td>Ljung-Box Test (Residuals)</td>
+                      <td>No residual autocorrelation</td>
+                      <td class="mono" id="arima-lb-stat">-</td>
+                      <td class="mono" id="arima-lb-pval">-</td>
+                      <td><span class="badge badge-pass" id="arima-lb-verdict">White Noise</span></td>
+                    </tr>
+                    <tr>
+                      <td>Jarque-Bera Test</td>
+                      <td>Residuals are normally distributed</td>
+                      <td class="mono" id="arima-jb-stat">-</td>
+                      <td class="mono" id="arima-jb-pval">-</td>
+                      <td><span class="badge badge-warn" id="arima-jb-verdict">Non-Normal</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Double-Chart Plotly Layout -->
+              <div class="grid g2 chart-grid mt-4">
+                <div class="card chart-card">
+                  <span class="eyebrow">Primary Output</span>
+                  <h4>Price / Returns Forecast & 95% Confidence Band</h4>
+                  <div id="ts-chart-arima-primary" class="chart ts-primary-chart"></div>
+                </div>
+                <div class="card chart-card">
+                  <span class="eyebrow">Diagnostic Chart</span>
+                  <h4>Residual ACF / PACF Subplots</h4>
+                  <div id="ts-chart-arima-secondary" class="chart ts-secondary-chart"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- TAB 2: GARCH WORKSPACE                                             -->
+            <!-- ================================================================= -->
+            <div class="ts-tab-pane" id="pane-ts-garch">
+              <div class="tab-pane-header">
+                <div>
+                  <span class="eyebrow">Volatility Modeling</span>
+                  <h3>GARCH / EGARCH Volatility Dynamics</h3>
+                </div>
+                <div class="tab-header-actions">
+                  <div class="estimation-mode-toggle">
+                    <span class="toggle-label">Estimation Engine:</span>
+                    <div class="toggle-switch-group">
+                      <button class="toggle-btn active" data-mode="frequentist" id="garch-mode-freq">Frequentist (MLE)</button>
+                      <button class="toggle-btn" data-mode="bayesian" id="garch-mode-bayes">Bayesian (MCMC)</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-run-model" id="btn-run-garch" data-model="garch">
+                    ▶ Estimate Volatility Model
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-grid-4 mt-3">
+                <div class="field">
+                  <label for="garch-p">GARCH Lag (p)</label>
+                  <input id="garch-p" type="number" value="1" min="1" max="5">
+                </div>
+                <div class="field">
+                  <label for="garch-q">ARCH Lag (q)</label>
+                  <input id="garch-q" type="number" value="1" min="1" max="5">
+                </div>
+                <div class="field">
+                  <label for="garch-model-type">Model Variant</label>
+                  <select id="garch-model-type">
+                    <option value="GARCH">Standard GARCH</option>
+                    <option value="EGARCH">EGARCH (Asymmetric Volatility)</option>
+                    <option value="GJR-GARCH">GJR-GARCH (Leverage Effects)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="garch-dist">Error Distribution</label>
+                  <select id="garch-dist">
+                    <option value="normal">Normal (Gaussian)</option>
+                    <option value="t">Student-t (Fat Tails)</option>
+                    <option value="skewt">Skewed Student-t</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mcmc-config-panel hidden" id="garch-mcmc-panel">
+                <span class="eyebrow text-violet">Bayesian GARCH Configuration</span>
+                <div class="field-grid-4 mt-2">
+                  <div class="field">
+                    <label for="garch-prior-dist">Prior Distribution</label>
+                    <select id="garch-prior-dist">
+                      <option value="normal">Normal</option>
+                      <option value="student_t">Student-t</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="garch-mcmc-iter">Iterations</label>
+                    <input id="garch-mcmc-iter" type="number" value="2000">
+                  </div>
+                  <div class="field">
+                    <label for="garch-mcmc-warmup">Warmup</label>
+                    <input id="garch-mcmc-warmup" type="number" value="1000">
+                  </div>
+                  <div class="field">
+                    <label for="garch-mcmc-chains">Chains</label>
+                    <input id="garch-mcmc-chains" type="number" value="4">
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid g4 metrics-grid mt-4">
+                <div class="metric">
+                  <div class="label">Current Volatility (σ_T)</div>
+                  <div class="value mono text-cyan" id="garch-kpi-vol">-</div>
+                  <div class="note">Annualized Vol: <span id="garch-kpi-annvol">-</span></div>
+                </div>
+                <div class="metric">
+                  <div class="label">Persistence (α + β)</div>
+                  <div class="value mono" id="garch-kpi-persistence">-</div>
+                  <div class="note">Stationary if &lt; 1.0</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Unconditional Vol</div>
+                  <div class="value mono" id="garch-kpi-uncondvol">-</div>
+                  <div class="note">Long-run equilibrium</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Shock Half-Life</div>
+                  <div class="value mono" id="garch-kpi-halflife">-</div>
+                  <div class="note">Days to 50% decay</div>
+                </div>
+              </div>
+
+              <div class="table-wrap mt-4">
+                <table class="diagnostics-table">
+                  <thead>
+                    <tr>
+                      <th>Diagnostic Test</th>
+                      <th>Null Hypothesis (H₀)</th>
+                      <th>Statistic</th>
+                      <th>P-Value</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="garch-tests-tbody">
+                    <tr>
+                      <td>ARCH-LM Test</td>
+                      <td>No remaining ARCH effects in residuals</td>
+                      <td class="mono" id="garch-archlm-stat">-</td>
+                      <td class="mono" id="garch-archlm-pval">-</td>
+                      <td><span class="badge badge-pass" id="garch-archlm-verdict">Passed</span></td>
+                    </tr>
+                    <tr>
+                      <td>Jarque-Bera Test (Std Resids)</td>
+                      <td>Standardized residuals are normal</td>
+                      <td class="mono" id="garch-jb-stat">-</td>
+                      <td class="mono" id="garch-jb-pval">-</td>
+                      <td><span class="badge badge-warn" id="garch-jb-verdict">Fat Tails</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid g2 chart-grid mt-4">
+                <div class="card chart-card">
+                  <span class="eyebrow">Primary Output</span>
+                  <h4>Asset Returns & Overlaid Conditional Volatility Bands</h4>
+                  <div id="ts-chart-garch-primary" class="chart ts-primary-chart"></div>
+                </div>
+                <div class="card chart-card">
+                  <span class="eyebrow">Diagnostic Chart</span>
+                  <h4>Standardized Residuals Q-Q Plot</h4>
+                  <div id="ts-chart-garch-secondary" class="chart ts-secondary-chart"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- TAB 3: COINTEGRATION WORKSPACE                                    -->
+            <!-- ================================================================= -->
+            <div class="ts-tab-pane" id="pane-ts-cointegration">
+              <div class="tab-pane-header">
+                <div>
+                  <span class="eyebrow">Pairs & Multi-Asset Analysis</span>
+                  <h3>Engle-Granger & Johansen Cointegration</h3>
+                </div>
+                <!-- Workflow Action Button -->
+                <div class="workflow-action-wrapper">
+                  <button class="btn btn-workflow" id="btn-export-spread-mr">
+                    <i class="icon">⚡</i> Export Spread to Mean Reversion
+                  </button>
+                  <button class="btn btn-run-model" id="btn-run-coint" data-model="cointegration">
+                    ▶ Test Cointegration & Spread
+                  </button>
+                </div>
+              </div>
+
+              <!-- Multi-Asset Universe Requirements Banner -->
+              <div id="coint-universe-req-card" class="ts-requirements-card hidden mt-3">
+                <div class="ts-req-icon">⛓️</div>
+                <div class="ts-req-content">
+                  <h4>Multi-Asset Universe Required</h4>
+                  <p>Cointegration analysis measures long-term statistical equilibrium between 2 or more assets. Please add at least 1 additional ticker symbol (e.g. MSFT, QQQ, SPY) to your universe to enable pairs diagnostic testing.</p>
+                </div>
+              </div>
+
+              <div class="field-grid-3 mt-3">
+                <div class="field">
+                  <label for="coint-y-select">Dependent Variable (Y)</label>
+                  <select id="coint-y-select">
+                    <option value="AAPL">AAPL</option>
+                    <option value="MSFT">MSFT</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="coint-x-select">Independent Variable(s) (X)</label>
+                  <select id="coint-x-select" multiple size="2">
+                    <option value="MSFT" selected>MSFT</option>
+                    <option value="QQQ">QQQ</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="coint-method">Test Specification</label>
+                  <select id="coint-method">
+                    <option value="engle_granger">Engle-Granger 2-Step</option>
+                    <option value="johansen">Johansen Vector Test</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid g4 metrics-grid mt-4">
+                <div class="metric">
+                  <div class="label">Hedge Ratio (β)</div>
+                  <div class="value mono text-cyan" id="coint-kpi-beta">-</div>
+                  <div class="note">Y - β·X Spread</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Engle-Granger Stat</div>
+                  <div class="value mono" id="coint-kpi-egstat">-</div>
+                  <div class="note">P-Value: <span id="coint-kpi-egpval">-</span></div>
+                </div>
+                <div class="metric">
+                  <div class="label">Johansen Trace Stat</div>
+                  <div class="value mono" id="coint-kpi-johansen">-</div>
+                  <div class="note">5% Crit Val: <span id="coint-kpi-critval">-</span></div>
+                </div>
+                <div class="metric">
+                  <div class="label">Current Spread Z-Score</div>
+                  <div class="value mono" id="coint-kpi-zscore">-</div>
+                  <div class="note">Trading Band Signal</div>
+                </div>
+              </div>
+
+              <div class="table-wrap mt-4">
+                <table class="diagnostics-table">
+                  <thead>
+                    <tr>
+                      <th>Diagnostic Test</th>
+                      <th>Null Hypothesis (H₀)</th>
+                      <th>Statistic</th>
+                      <th>P-Value / Critical</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coint-tests-tbody">
+                    <tr>
+                      <td>Engle-Granger Cointegration</td>
+                      <td>Series are NOT cointegrated</td>
+                      <td class="mono" id="coint-eg-stat">-</td>
+                      <td class="mono" id="coint-eg-pval">-</td>
+                      <td><span class="badge badge-pass" id="coint-eg-verdict">Cointegrated</span></td>
+                    </tr>
+                    <tr>
+                      <td>Johansen Rank Test (r=0)</td>
+                      <td>No cointegration relationship</td>
+                      <td class="mono" id="coint-joh-stat">-</td>
+                      <td class="mono" id="coint-joh-crit">-</td>
+                      <td><span class="badge badge-pass" id="coint-joh-verdict">r ≥ 1 Confirmed</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid g2 chart-grid mt-4">
+                <div class="card chart-card">
+                  <span class="eyebrow">Primary Output</span>
+                  <h4>Normalized Price Series Comparison</h4>
+                  <div id="ts-chart-coint-primary" class="chart ts-primary-chart"></div>
+                </div>
+                <div class="card chart-card">
+                  <span class="eyebrow">Diagnostic Chart</span>
+                  <h4>Cointegration Residual Spread & Trading Bands (±2σ)</h4>
+                  <div id="ts-chart-coint-secondary" class="chart ts-secondary-chart"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- TAB 4: MEAN REVERSION WORKSPACE                                    -->
+            <!-- ================================================================= -->
+            <div class="ts-tab-pane" id="pane-ts-mean_reversion">
+              <div class="tab-pane-header">
+                <div>
+                  <span class="eyebrow">Statistical Arbitrage</span>
+                  <h3>Ornstein-Uhlenbeck Process & Hurst Exponent</h3>
+                </div>
+                <div class="tab-header-actions">
+                  <button class="btn btn-run-model" id="btn-run-mr" data-model="mean_reversion">
+                    ▶ Estimate OU Parameters
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-grid-4 mt-3">
+                <div class="field">
+                  <label for="mr-source-select">Series Source</label>
+                  <select id="mr-source-select">
+                    <option value="active">Active Primary Symbol</option>
+                    <option value="coint_spread" selected>Exported Cointegration Spread</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mr-entry-z">Entry Z-Score (±)</label>
+                  <input id="mr-entry-z" type="number" value="2.0" step="0.1">
+                </div>
+                <div class="field">
+                  <label for="mr-exit-z">Exit Z-Score (±)</label>
+                  <input id="mr-exit-z" type="number" value="0.0" step="0.1">
+                </div>
+                <div class="field">
+                  <label for="mr-max-halflife">Max Half-Life Cutoff</label>
+                  <input id="mr-max-halflife" type="number" value="30" step="5">
+                </div>
+              </div>
+
+              <div class="grid g4 metrics-grid mt-4">
+                <div class="metric">
+                  <div class="label">Half-Life (HL)</div>
+                  <div class="value mono text-cyan" id="mr-kpi-halflife">-</div>
+                  <div class="note">Days to Mean Revert</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Hurst Exponent (H)</div>
+                  <div class="value mono" id="mr-kpi-hurst">-</div>
+                  <div class="note">H &lt; 0.5 = Mean Reverting</div>
+                </div>
+                <div class="metric">
+                  <div class="label">OU Speed (θ)</div>
+                  <div class="value mono" id="mr-kpi-theta">-</div>
+                  <div class="note">Reversion Rate</div>
+                </div>
+                <div class="metric">
+                  <div class="label">OU Mean (μ)</div>
+                  <div class="value mono" id="mr-kpi-mu">-</div>
+                  <div class="note">Equilibrium Level</div>
+                </div>
+              </div>
+
+              <div class="table-wrap mt-4">
+                <table class="diagnostics-table">
+                  <thead>
+                    <tr>
+                      <th>Diagnostic Test</th>
+                      <th>Null Hypothesis (H₀)</th>
+                      <th>Statistic</th>
+                      <th>P-Value</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mr-tests-tbody">
+                    <tr>
+                      <td>ADF Stationary Test</td>
+                      <td>Spread has unit root (non-stationary)</td>
+                      <td class="mono" id="mr-adf-stat">-</td>
+                      <td class="mono" id="mr-adf-pval">-</td>
+                      <td><span class="badge badge-pass" id="mr-adf-verdict">Mean Reverting</span></td>
+                    </tr>
+                    <tr>
+                      <td>Variance Ratio Test</td>
+                      <td>Series is a Random Walk</td>
+                      <td class="mono" id="mr-vr-stat">-</td>
+                      <td class="mono" id="mr-vr-pval">-</td>
+                      <td><span class="badge badge-pass" id="mr-vr-verdict">Non-Random Walk</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid g2 chart-grid mt-4">
+                <div class="card chart-card">
+                  <span class="eyebrow">Primary Output</span>
+                  <h4>Price/Spread vs. Estimated OU Equilibrium Level (μ)</h4>
+                  <div id="ts-chart-mr-primary" class="chart ts-primary-chart"></div>
+                </div>
+                <div class="card chart-card">
+                  <span class="eyebrow">Diagnostic Chart</span>
+                  <h4>Rolling Z-Score Time Series & Trigger Thresholds</h4>
+                  <div id="ts-chart-mr-secondary" class="chart ts-secondary-chart"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- TAB 5: REGRESSION WORKSPACE                                       -->
+            <!-- ================================================================= -->
+            <div class="ts-tab-pane" id="pane-ts-regression">
+              <div class="tab-pane-header">
+                <div>
+                  <span class="eyebrow">Linear Modeling</span>
+                  <h3>OLS & HAC Robust Regression</h3>
+                </div>
+                <div class="tab-header-actions">
+                  <div class="estimation-mode-toggle">
+                    <span class="toggle-label">Estimation Engine:</span>
+                    <div class="toggle-switch-group">
+                      <button class="toggle-btn active" data-mode="frequentist" id="reg-mode-freq">Frequentist (OLS)</button>
+                      <button class="toggle-btn" data-mode="bayesian" id="reg-mode-bayes">Bayesian (MCMC)</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-run-model" id="btn-run-reg" data-model="regression">
+                    ▶ Fit Regression Model
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-grid-4 mt-3">
+                <div class="field">
+                  <label for="reg-y-select">Target (Y)</label>
+                  <select id="reg-y-select">
+                    <option value="AAPL">AAPL</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reg-x-select">Regressors (X)</label>
+                  <select id="reg-x-select" multiple size="2">
+                    <option value="MSFT" selected>MSFT</option>
+                    <option value="SPY" selected>SPY</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reg-cov-type">Covariance Standard Errors</label>
+                  <select id="reg-cov-type">
+                    <option value="nonrobust">Standard OLS</option>
+                    <option value="HAC" selected>HAC (Newey-West)</option>
+                    <option value="HC3">HC3 (Heteroskedastic Robust)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reg-hac-lags">HAC Max Lags</label>
+                  <input id="reg-hac-lags" type="number" value="4" min="1" max="30">
+                </div>
+              </div>
+
+              <div class="mcmc-config-panel hidden" id="reg-mcmc-panel">
+                <span class="eyebrow text-violet">Bayesian Regression Configuration</span>
+                <div class="field-grid-4 mt-2">
+                  <div class="field">
+                    <label for="reg-prior-dist">Prior Distribution</label>
+                    <select id="reg-prior-dist">
+                      <option value="normal">Normal</option>
+                      <option value="student_t">Student-t</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="reg-mcmc-iter">Iterations</label>
+                    <input id="reg-mcmc-iter" type="number" value="2000">
+                  </div>
+                  <div class="field">
+                    <label for="reg-mcmc-warmup">Warmup</label>
+                    <input id="reg-mcmc-warmup" type="number" value="1000">
+                  </div>
+                  <div class="field">
+                    <label for="reg-mcmc-chains">Chains</label>
+                    <input id="reg-mcmc-chains" type="number" value="4">
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid g4 metrics-grid mt-4">
+                <div class="metric">
+                  <div class="label">R-Squared (R²)</div>
+                  <div class="value mono text-cyan" id="reg-kpi-r2">-</div>
+                  <div class="note">Adj R²: <span id="reg-kpi-adjr2">-</span></div>
+                </div>
+                <div class="metric">
+                  <div class="label">F-Statistic</div>
+                  <div class="value mono" id="reg-kpi-fstat">-</div>
+                  <div class="note">Model Significance</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Durbin-Watson</div>
+                  <div class="value mono" id="reg-kpi-dw">-</div>
+                  <div class="note">Autocorrelation (Ideal ~2.0)</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Breusch-Pagan</div>
+                  <div class="value mono" id="reg-kpi-bp">-</div>
+                  <div class="note">Heteroskedasticity Stat</div>
+                </div>
+              </div>
+
+              <div class="table-wrap mt-4">
+                <table class="diagnostics-table">
+                  <thead>
+                    <tr>
+                      <th>Diagnostic Test</th>
+                      <th>Null Hypothesis (H₀)</th>
+                      <th>Statistic</th>
+                      <th>P-Value</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reg-tests-tbody">
+                    <tr>
+                      <td>Durbin-Watson Test</td>
+                      <td>No first-order autocorrelation</td>
+                      <td class="mono" id="reg-dw-stat">-</td>
+                      <td class="mono" id="reg-dw-pval">-</td>
+                      <td><span class="badge badge-pass" id="reg-dw-verdict">No Autocorrelation</span></td>
+                    </tr>
+                    <tr>
+                      <td>Breusch-Pagan Test</td>
+                      <td>Homoskedastic residuals</td>
+                      <td class="mono" id="reg-bp-stat">-</td>
+                      <td class="mono" id="reg-bp-pval">-</td>
+                      <td><span class="badge badge-pass" id="reg-bp-verdict">Homoskedastic</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid g2 chart-grid mt-4">
+                <div class="card chart-card">
+                  <span class="eyebrow">Primary Output</span>
+                  <h4>Actual Y vs. Fitted Y Regression Overlay</h4>
+                  <div id="ts-chart-reg-primary" class="chart ts-primary-chart"></div>
+                </div>
+                <div class="card chart-card">
+                  <span class="eyebrow">Diagnostic Chart</span>
+                  <h4>Residuals vs. Fitted Plot</h4>
+                  <div id="ts-chart-reg-secondary" class="chart ts-secondary-chart"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- TAB 6: PCA WORKSPACE                                              -->
+            <!-- ================================================================= -->
+            <div class="ts-tab-pane" id="pane-ts-pca">
+              <div class="tab-pane-header">
+                <div>
+                  <span class="eyebrow">Dimensionality Reduction</span>
+                  <h3>Principal Component Analysis (PCA)</h3>
+                </div>
+                <!-- Workflow Action Button -->
+                <div class="workflow-action-wrapper">
+                  <button class="btn btn-workflow" id="btn-use-pca-regressors">
+                    <i class="icon">⚡</i> Use Components as Regressors
+                  </button>
+                  <button class="btn btn-run-model" id="btn-run-pca" data-model="pca">
+                    ▶ Extract Risk Components
+                  </button>
+                </div>
+              </div>
+
+              <!-- Multi-Asset Universe Requirements Banner -->
+              <div id="pca-universe-req-card" class="ts-requirements-card hidden mt-3">
+                <div class="ts-req-icon">📊</div>
+                <div class="ts-req-content">
+                  <h4>Multi-Asset Universe Required</h4>
+                  <p>Principal Component Analysis (PCA) requires a multi-asset dataset of 2 or more symbols to extract principal risk factors. Please add at least 1 additional ticker symbol (e.g. MSFT, QQQ, SPY) to your universe.</p>
+                </div>
+              </div>
+
+              <div class="field-grid-3 mt-3">
+                <div class="field">
+                  <label for="pca-components-count">Components to Extract (k)</label>
+                  <input id="pca-components-count" type="number" value="3" min="1" max="10">
+                </div>
+                <div class="field">
+                  <label for="pca-standardize-check">Pre-Standardization</label>
+                  <div class="checkbox-wrapper">
+                    <input id="pca-standardize-check" type="checkbox" checked>
+                    <span>Standardize Features (Z-score)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid g4 metrics-grid mt-4">
+                <div class="metric">
+                  <div class="label">Cumulative Variance</div>
+                  <div class="value mono text-cyan" id="pca-kpi-cumvar">-</div>
+                  <div class="note">Top k Components</div>
+                </div>
+                <div class="metric">
+                  <div class="label">PC1 Variance</div>
+                  <div class="value mono" id="pca-kpi-pc1var">-</div>
+                  <div class="note">Primary Factor Share</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Condition Number</div>
+                  <div class="value mono" id="pca-kpi-condnum">-</div>
+                  <div class="note">Collinearity Indicator</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Effective Rank</div>
+                  <div class="value mono" id="pca-kpi-effrank">-</div>
+                  <div class="note">Dimensionality Index</div>
+                </div>
+              </div>
+
+              <div class="table-wrap mt-4">
+                <table class="diagnostics-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Eigenvalue</th>
+                      <th>Variance Explained (%)</th>
+                      <th>Cumulative Variance (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pca-summary-tbody">
+                    <tr>
+                      <td class="mono">PC1</td>
+                      <td class="mono" id="pca-ev-1">-</td>
+                      <td class="mono" id="pca-var-1">-</td>
+                      <td class="mono" id="pca-cumvar-1">-</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">PC2</td>
+                      <td class="mono" id="pca-ev-2">-</td>
+                      <td class="mono" id="pca-var-2">-</td>
+                      <td class="mono" id="pca-cumvar-2">-</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">PC3</td>
+                      <td class="mono" id="pca-ev-3">-</td>
+                      <td class="mono" id="pca-var-3">-</td>
+                      <td class="mono" id="pca-cumvar-3">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid g2 chart-grid mt-4">
+                <div class="card chart-card">
+                  <span class="eyebrow">Primary Output</span>
+                  <h4>Scree Plot (Eigenvalues & Cumulative Variance)</h4>
+                  <div id="ts-chart-pca-primary" class="chart ts-primary-chart"></div>
+                </div>
+                <div class="card chart-card">
+                  <span class="eyebrow">Diagnostic Chart</span>
+                  <h4>Component Loadings Bar Chart across Universe</h4>
+                  <div id="ts-chart-pca-secondary" class="chart ts-secondary-chart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="strategies" class="screen">
+          <div class="strategy-layout">
+            <!-- Left strategy management sidebar (plain rail, divider line) -->
+            <div class="strategy-sidebar">
+              <p class="rail-title">My Strategies</p>
+              <div id="strategy-list" class="strategy-list-container">
+                <p class="empty-text">Loading strategies...</p>
+              </div>
+              <button class="btn green-btn bf-new-strat" id="btn-new-strategy">+ New strategy</button>
+            </div>
+
+            <!-- Right strategy configuration and results panel -->
+            <div class="strategy-workspace" id="strategy-workspace" hidden>
+              <div class="workspace-header">
+                <div>
+                  <h3 id="strategy-display-name">Select a Strategy</h3>
+                  <p id="strategy-display-desc" class="helper-copy"></p>
+                </div>
+
+              </div>
+
+              <!-- Workspace Tabs -->
+              <div class="workspace-tabs">
+                <button class="workspace-tab active" data-tab="rules-settings">Rules & Settings</button>
+                <button class="workspace-tab" data-tab="backtest-results">Backtest Results</button>
+                <button class="workspace-tab" data-tab="historical-runs">Run History</button>
+              </div>
+
+              <!-- Tab 1: Rules & Settings -->
+              <div class="tab-pane active" id="pane-rules-settings">
+                <form id="strategy-form">
+                  <!-- AI command bar: describe the idea, generate rules -->
+                  {% import "_ai_assist.html" as ai_assist_tpl %}
+                  {{ ai_assist_tpl.ai_assist(
+                        prefix='nl',
+                        placeholder="Describe your strategy in plain English, e.g. 'Backtest AAPL daily, buy when RSI(14) dips below 30, take half off at 55, stop out at -5%.'",
+                        run_label='Generate rules',
+                        note='Costs credits · the AI proposal is never saved until you review and apply it.',
+                        hint='The AI runs your idea through a 5-stage pipeline — understanding, rule composition, engine validation. This usually takes 15–60 seconds.',
+                        rows=3) }}
+
+                  <!-- Two-column body: parameters | rulesets -->
+                  <div class="bf-grid">
+                    <div class="card">
+                      <h3>Portfolio &amp; Sizing</h3>
+                      <p class="card-sub">Define capital, risk, universe and timeframe.</p>
+                      <div class="bf-fields">
+                      <div class="field">
+                        <label for="strat-initial-capital">Initial Capital</label>
+                        <input id="strat-initial-capital" type="number" value="100000" step="5000">
+                      </div>
+                      <div class="field">
+                        <label for="strat-sizing-method">Position Sizing</label>
+                        <select id="strat-sizing-method">
+                          <option value="fixed_pct">Fixed % of Equity</option>
+                          <option value="fixed_shares">Fixed Shares count</option>
+                          <option value="volatility_adjusted">Volatility-Adjusted (ATR)</option>
+                          <option value="kelly">Kelly Criterion fraction</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="strat-sizing-value">Sizing Value</label>
+                        <input id="strat-sizing-value" type="number" value="10" step="1">
+                      </div>
+                      <div class="field">
+                        <label for="strat-timeframe">Timeframe</label>
+                        <select id="strat-timeframe">
+                          <option value="1d">Daily</option>
+                          <option value="1h">1 Hour</option>
+                          <option value="30m">30 min</option>
+                          <option value="15m">15 min</option>
+                          <option value="5m">5 min</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="strat-stop-loss">Stop Loss %</label>
+                        <input id="strat-stop-loss" type="number" value="" placeholder="None" step="0.5">
+                      </div>
+                      <div class="field">
+                        <label for="strat-take-profit">Take Profit %</label>
+                        <input id="strat-take-profit" type="number" value="" placeholder="None" step="0.5">
+                      </div>
+                      <div class="field">
+                        <label for="strat-trailing-stop">Trailing Stop %</label>
+                        <input id="strat-trailing-stop" type="number" value="" placeholder="None" step="0.5">
+                      </div>
+                      <div class="field">
+                        <label for="strat-max-holding">Max Holding (Bars)</label>
+                        <input id="strat-max-holding" type="number" value="" placeholder="Unlimited" step="1">
+                      </div>
+                      <div class="field">
+                        <label for="strat-max-concurrent">Max Concurrent Pos</label>
+                        <input id="strat-max-concurrent" type="number" value="5" step="1">
+                      </div>
+                      <div class="field">
+                        <label for="strat-max-allocation">Max Allocation %</label>
+                        <input id="strat-max-allocation" type="number" value="20" step="5">
+                      </div>
+                      <div class="field">
+                        <label for="strat-commission">Commission (Bps)</label>
+                        <input id="strat-commission" type="number" value="10" step="1">
+                      </div>
+                      <div class="field">
+                        <label for="strat-slippage">Slippage (Bps)</label>
+                        <input id="strat-slippage" type="number" value="5" step="1">
+                      </div>
+                      <div class="field bf-field-full">
+                        <label for="strat-tickers">Tickers (Comma-separated)</label>
+                        <textarea id="strat-tickers" rows="2" placeholder="AAPL, MSFT, NVDA"></textarea>
+                      </div>
+                      <div class="field">
+                        <label for="strat-start-date">Start Date</label>
+                        <input id="strat-start-date" type="date" value="2020-01-01">
+                      </div>
+                      <div class="field">
+                        <label for="strat-end-date">End Date</label>
+                        <input id="strat-end-date" type="date" value="2023-12-31">
+                      </div>
+                      </div>
+                    </div>
+
+                    <!-- Strategy Rulesets column -->
+                    <div class="bf-rulesets-col">
+                      <div class="bf-col-head">
+                        <div>
+                          <h3>Strategy Rulesets</h3>
+                          <p class="card-sub">Define entry and exit logic using readable rule sentences.</p>
+                        </div>
+                        <button type="button" class="btn small" id="btn-add-ruleset">+ Add Ruleset</button>
+                      </div>
+                      <div id="rulesets-wrapper">
+                        <!-- Dynamic Ruleset Cards populated by JavaScript -->
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Code view: read-only AST -> Python projection -->
+                  <div class="card" id="strategy-code-panel" style="margin-top:16px;" hidden>
+                    <div class="card-header-actions">
+                      <div>
+                        <span class="eyebrow">Code View</span>
+                        <h3 style="margin:0;">Strategy as Python (read-only)</h3>
+                      </div>
+                      <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn small" id="btn-copy-strategy-code">Copy</button>
+                        <button type="button" class="btn small" id="btn-close-strategy-code">Close</button>
+                      </div>
+                    </div>
+                    <pre id="strategy-code-view" style="white-space:pre-wrap; font-size:12px; margin:12px 0 0 0; padding:12px; background:rgba(0,0,0,0.25); border-radius:4px; overflow-x:auto;"></pre>
+                    <p style="font-size:11px; color:var(--muted, #6b7280); margin:8px 0 0 0;">
+                      Generated mirror of the rules in the builder — the saved JSON rule set remains the source of truth.
+                    </p>
+                  </div>
+
+                  <!-- Sticky action bar: Run · Save · View code (left) · unsaved state (right) -->
+                  <div class="bf-actionbar">
+                    <button type="button" class="btn primary green-btn" id="btn-run-backtest">▶ Run Backtest</button>
+                    <button type="button" class="btn" id="btn-save-strategy">Save Changes</button>
+                    <button type="button" class="btn" id="btn-view-code">View Code</button>
+                    <label class="bf-fastpreview" title="Vectorized signal evaluation for instant previews. Results carry a fast-preview badge; the default path is the verified event-driven engine.">
+                      <input type="checkbox" id="strat-fast-preview"> Fast preview
+                    </label>
+                    <span class="bf-unsaved" id="bf-unsaved" hidden><span class="bf-dirty-dot"></span>Unsaved changes</span>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Tab 2: Backtest Results -->
+              <div class="tab-pane" id="pane-backtest-results">
+                

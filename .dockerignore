@@ -1,0 +1,33 @@
+# Build-context hygiene: never bake secrets/runtime state into the image.
+# Secrets
+.env
+
+# Local environments & caches
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime state — mounted as volumes instead
+instance/
+cache/
+static/uploads/
+
+# Git & tooling metadata
+.git/
+.github/
+.aider*
+.hermes/
+.zcode/
+.agents/
+.worktrees/
+# vault/ and plans/ are notes and planning docs with no runtime role.
+vault/
+scratch/
+plans/
+
+# Stale/duplicated artifacts
+*.sqlite3*
+_bakcheck/
+db_backup_*/
+backup_db_*/

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+
+  <defs>
+    <mask id="q-stencil-mask">
+      <rect width="600" height="600" fill="white"></rect>
+      <path d="M 345 186 L 415 110" stroke="black" stroke-width="24" stroke-linecap="butt"></path>
+    </mask>
+  </defs>
+
+  <rect width="677.3075372094036" height="655.3845647088501" fill="#18181b" rx="32" transform="translate(-32.484666712759406,-30.93780030135983)" x="0" y="0"></rect>
+
+  <g mask="url(#q-stencil-mask)">
+    <path d="M 280,85       L 420,165       L 420,385       L 280,465       L 140,385       L 140,165 Z       M 280,135       L 185,190       L 185,360       L 280,415       L 375,360       L 375,190 Z" fill="#f4f4f5" fill-rule="evenodd"></path>
+  </g>
+
+  <g id="candlestick-bars">
+    <rect x="200" y="315" width="18" height="50" rx="3" fill="#2563eb"></rect>
+    <rect x="224" y="240" width="18" height="70" rx="3" fill="#2563eb"></rect>
+    <rect x="248" y="170" width="18" height="85" rx="3" fill="#39b976" transform="translate(-1.1967278940257984,9.573851684449778)"></rect>
+    <rect x="272" y="235" width="18" height="70" rx="3" fill="#2563eb" opacity="0.85"></rect>
+    <rect x="296" y="295" width="18" height="65" rx="3" fill="#2563eb" opacity="0.85"></rect>
+    <rect x="320" y="240" width="18" height="65" rx="3" fill="#2563eb"></rect>
+    <rect x="344" y="170" width="18" height="90" rx="3" fill="#39b976"></rect>
+  </g>
+
+  <path d="M 200,345     C 212,305 230,215 256,198     C 275,185 288,270 304,328     C 318,375 336,235 352,185     C 380,125 412,85 445,52" fill="none" stroke="#39b976" stroke-width="8" stroke-linecap="round" transform="translate(25.82623226142121,70.36464627589115) scale(0.870868838692894,0.7960445035481416)"></path>
+
+  <g transform="translate(445, 52) rotate(-45)">
+    <path d="M 0,0 L -24,-11 L -17,0 L -24,11 Z" fill="#39b976" transform="translate(-54.866493131529865,19.508105774617015)"></path>
+  </g>
+        
+  <rect x="417.1363525390625" y="428.5876516724795" width="180.68630896394006" height="39.39378219592868" fill="#f4f4f5" stroke="none" stroke-width="2" rx="0" transform="translate(-227.43366733885847,-8.929267599826119) rotate(30.827702249628587,501.4391098022461,451.1734256744385)"></rect>
+</svg>

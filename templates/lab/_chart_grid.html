@@ -1,0 +1,32 @@
+<!-- Chart Grid screen — live Binance crypto charts in a tier-gated grid.
+     State and behavior live in static/js/tv-grid-engine.js (TVGridEngine).
+     Cells are bare TradingView widgets; symbol search and timeframe
+     selection use the library's own header. -->
+<section id="chart" class="screen">
+  <div class="cg-toolbar" id="cg-toolbar">
+    <div class="cg-size-selector" id="cg-size-selector" role="group" aria-label="Grid size"></div>
+    <button type="button" class="cg-add-btn" id="cg-add-btn">+ Add chart</button>
+    <button type="button" class="cg-reset-btn" id="cg-reset-btn">Reset</button>
+  </div>
+
+  <div class="cg-conn-banner" id="cg-conn-banner" hidden>
+    <span class="cg-conn-banner-dot"></span>
+    <span>Live feed reconnecting…</span>
+  </div>
+
+  <div id="cg-grid-wrap">
+    <div id="cg-empty" class="empty-state" hidden>
+      <div class="empty-state-icon">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/>
+          <rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>
+          <polyline points="4.5 9.5 6.5 7 8.5 8.5" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <h3>Your chart grid is empty</h3>
+      <p>Add a Binance pair to start streaming live candles.</p>
+      <button type="button" class="cg-add-btn" data-action="add-empty">+ Add chart</button>
+    </div>
+    <div id="cg-grid" class="tv-chart-grid" data-size="1"></div>
+  </div>
+</section>

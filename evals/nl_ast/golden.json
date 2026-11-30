@@ -1,0 +1,619 @@
+{
+  "evalset_version": 1,
+  "description": "Golden NL<->AST pairs for the NL->AST generator eval (scripts/run_nl_eval.py). Seed set: grow toward 300-500 with paraphrase augmentation. Every rule_ast must pass RuleEngine.validate and the engine dry-run (enforced by tests/test_nl_pipeline.py).",
+  "pairs": [
+    {
+      "id": "rsi_dip",
+      "text": "Buy when RSI(14) drops below 30. Exit the full position when RSI(14) rises above 70.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "RSI dip",
+            "action": "buy",
+            "entry_rules": {
+              "op": "<",
+              "left": {
+                "indicator": "RSI",
+                "params": {
+                  "period": 14
+                }
+              },
+              "right": {
+                "constant": 30
+              }
+            },
+            "exit_rules": [
+              {
+                "id": "x1",
+                "name": "RSI recovery",
+                "exit_pct": 100,
+                "rules": {
+                  "op": ">",
+                  "left": {
+                    "indicator": "RSI",
+                    "params": {
+                      "period": 14
+                    }
+                  },
+                  "right": {
+                    "constant": 70
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "sma_crossover",
+      "text": "Go long when the 20-day SMA crosses above the 50-day SMA and exit when it crosses back below.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "SMA trend",
+            "action": "buy",
+            "entry_rules": {
+              "op": "CROSSOVER",
+              "left": {
+                "indicator": "SMA",
+                "params": {
+                  "period": 20
+                }
+              },
+              "right": {
+                "indicator": "SMA",
+                "params": {
+                  "period": 50
+                }
+              }
+            },
+            "exit_rules": [
+              {
+                "id": "x1",
+                "name": "Trend break",
+                "exit_pct": 100,
+                "rules": {
+                  "op": "CROSSUNDER",
+                  "left": {
+                    "indicator": "SMA",
+                    "params": {
+                      "period": 20
+                    }
+                  },
+                  "right": {
+                    "indicator": "SMA",
+                    "params": {
+                      "period": 50
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "macd_partial_exit",
+      "text": "Enter long when the MACD line crosses above its signal line. Sell half of the position when the MACD line crosses back below the signal line.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "MACD momentum",
+            "action": "buy",
+            "entry_rules": {
+              "op": "CROSSOVER",
+              "left": {
+                "indicator": "MACD",
+                "output": "macd"
+              },
+              "right": {
+                "indicator": "MACD",
+                "output": "signal"
+              }
+            },
+            "exit_rules": [
+              {
+                "id": "x1",
+                "name": "Momentum fade",
+                "exit_pct": 50,
+                "rules": {
+                  "op": "CROSSUNDER",
+                  "left": {
+                    "indicator": "MACD",
+                    "output": "macd"
+                  },
+                  "right": {
+                    "indicator": "MACD",
+                    "output": "signal"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "rsi_between_trend_filter",
+      "text": "Buy when RSI(14) is between 25 and 40 and the price is above its 200-day simple moving average.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Dip in uptrend",
+            "action": "buy",
+            "entry_rules": {
+              "op": "AND",
+              "conditions": [
+                {
+                  "op": "BETWEEN",
+                  "value": {
+                    "indicator": "RSI",
+                    "params": {
+                      "period": 14
+                    }
+                  },
+                  "lower": {
+                    "constant": 25
+                  },
+                  "upper": {
+                    "constant": 40
+                  }
+                },
+                {
+                  "op": ">",
+                  "left": {
+                    "field": "close"
+                  },
+                  "right": {
+                    "indicator": "SMA",
+                    "params": {
+                      "period": 200
+                    }
+                  }
+                }
+              ]
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "donchian_breakout",
+      "text": "Buy when the close breaks above the highest high of the last 55 days. Exit everything when the close falls below the lowest low of the last 20 days.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Donchian breakout",
+            "action": "buy",
+            "entry_rules": {
+              "op": ">",
+              "left": {
+                "field": "close"
+              },
+              "right": {
+                "indicator": "DONCHIAN",
+                "params": {
+                  "period": 55
+                },
+                "output": "upper"
+              }
+            },
+            "exit_rules": [
+              {
+                "id": "x1",
+                "name": "Channel break",
+                "exit_pct": 100,
+                "rules": {
+                  "op": "<",
+                  "left": {
+                    "field": "close"
+                  },
+                  "right": {
+                    "indicator": "DONCHIAN",
+                    "params": {
+                      "period": 20
+                    },
+                    "output": "lower"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "short_overbought",
+      "text": "Short when RSI(14) rises above 70. Cover the short when RSI falls back below 50.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Overbought short",
+            "action": "sell",
+            "entry_rules": {
+              "op": ">",
+              "left": {
+                "indicator": "RSI",
+                "params": {
+                  "period": 14
+                }
+              },
+              "right": {
+                "constant": 70
+              }
+            },
+            "exit_rules": [
+              {
+                "id": "x1",
+                "name": "Cover",
+                "exit_pct": 100,
+                "rules": {
+                  "op": "<",
+                  "left": {
+                    "indicator": "RSI",
+                    "params": {
+                      "period": 14
+                    }
+                  },
+                  "right": {
+                    "constant": 50
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "recent_breakout_barssince",
+      "text": "Buy when the close crossed above the 50-day SMA within the last 5 bars and RSI(14) is still below 60.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Fresh breakout",
+            "action": "buy",
+            "entry_rules": {
+              "op": "AND",
+              "conditions": [
+                {
+                  "op": "<",
+                  "left": {
+                    "op": "BARSSINCE",
+                    "condition": {
+                      "op": "CROSSOVER",
+                      "left": {
+                        "field": "close"
+                      },
+                      "right": {
+                        "indicator": "SMA",
+                        "params": {
+                          "period": 50
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "constant": 5
+                  }
+                },
+                {
+                  "op": "<",
+                  "left": {
+                    "indicator": "RSI",
+                    "params": {
+                      "period": 14
+                    }
+                  },
+                  "right": {
+                    "constant": 60
+                  }
+                }
+              ]
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "stops_settings",
+      "text": "Buy when the 5-day SMA crosses above the 20-day SMA, with a 7% stop-loss and a 15% take-profit.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Fast trend",
+            "action": "buy",
+            "entry_rules": {
+              "op": "CROSSOVER",
+              "left": {
+                "indicator": "SMA",
+                "params": {
+                  "period": 5
+                }
+              },
+              "right": {
+                "indicator": "SMA",
+                "params": {
+                  "period": 20
+                }
+              }
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {
+        "stop_loss_pct": 7,
+        "take_profit_pct": 15
+      }
+    },
+    {
+      "id": "trailing_stop",
+      "text": "Enter long when the close is above its 100-day SMA and use a 10% trailing stop.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Trend rider",
+            "action": "buy",
+            "entry_rules": {
+              "op": ">",
+              "left": {
+                "field": "close"
+              },
+              "right": {
+                "indicator": "SMA",
+                "params": {
+                  "period": 100
+                }
+              }
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {
+        "trailing_stop_pct": 10
+      }
+    },
+    {
+      "id": "max_holding",
+      "text": "Buy when the MACD histogram turns positive and exit any position after 30 bars.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Histogram flip",
+            "action": "buy",
+            "entry_rules": {
+              "op": ">",
+              "left": {
+                "indicator": "MACD",
+                "output": "histogram"
+              },
+              "right": {
+                "constant": 0
+              }
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {
+        "max_holding_days": 30
+      }
+    },
+    {
+      "id": "universe_top1",
+      "text": "Each day buy the single best symbol ranked by 12-day rate of change, but only while its RSI(14) is above 50.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Momentum leader",
+            "action": "buy",
+            "entry_rules": {
+              "op": ">",
+              "left": {
+                "indicator": "RSI",
+                "params": {
+                  "period": 14
+                }
+              },
+              "right": {
+                "constant": 50
+              }
+            },
+            "exit_rules": [],
+            "universe_filter": {
+              "operand": {
+                "indicator": "ROC",
+                "params": {
+                  "period": 12
+                }
+              },
+              "top_n": 1
+            }
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "drawdown_halt",
+      "text": "Buy when the close is above its 50-day SMA. Stop opening new positions if the portfolio falls 20% from its peak.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Trend with brake",
+            "action": "buy",
+            "entry_rules": {
+              "op": ">",
+              "left": {
+                "field": "close"
+              },
+              "right": {
+                "indicator": "SMA",
+                "params": {
+                  "period": 50
+                }
+              }
+            },
+            "exit_rules": [],
+            "risk_guards": [
+              {
+                "type": "max_drawdown_halt",
+                "drawdown_pct": 20
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "loss_cooldown",
+      "text": "Go long when RSI(14) crosses above 50, and pause entries for 10 bars after 3 consecutive losing trades.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "RSI mid cross",
+            "action": "buy",
+            "entry_rules": {
+              "op": "CROSSOVER",
+              "left": {
+                "indicator": "RSI",
+                "params": {
+                  "period": 14
+                }
+              },
+              "right": {
+                "constant": 50
+              }
+            },
+            "exit_rules": [],
+            "risk_guards": [
+              {
+                "type": "loss_cooldown",
+                "consecutive_losses": 3,
+                "cooldown_bars": 10
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "negation",
+      "text": "Buy when the close is above its 20-day SMA, but not when RSI(14) is above 80.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Cautious trend",
+            "action": "buy",
+            "entry_rules": {
+              "op": "AND",
+              "conditions": [
+                {
+                  "op": ">",
+                  "left": {
+                    "field": "close"
+                  },
+                  "right": {
+                    "indicator": "SMA",
+                    "params": {
+                      "period": 20
+                    }
+                  }
+                },
+                {
+                  "op": "NOT",
+                  "condition": {
+                    "op": ">",
+                    "left": {
+                      "indicator": "RSI",
+                      "params": {
+                        "period": 14
+                      }
+                    },
+                    "right": {
+                      "constant": 80
+                    }
+                  }
+                }
+              ]
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {}
+    },
+    {
+      "id": "prior_bar_and_volume",
+      "text": "Buy when today's close is higher than yesterday's close and volume is above its 20-day average.",
+      "rule_ast": {
+        "rulesets": [
+          {
+            "id": "rs1",
+            "name": "Confirmation entry",
+            "action": "buy",
+            "entry_rules": {
+              "op": "AND",
+              "conditions": [
+                {
+                  "op": ">",
+                  "left": {
+                    "field": "close"
+                  },
+                  "right": {
+                    "field": "close",
+                    "offset": 1
+                  }
+                },
+                {
+                  "op": ">",
+                  "left": {
+                    "field": "volume"
+                  },
+                  "right": {
+                    "indicator": "SMA",
+                    "params": {
+                      "period": 20,
+                      "source": "volume"
+                    }
+                  }
+                }
+              ]
+            },
+            "exit_rules": []
+          }
+        ]
+      },
+      "settings": {}
+    }
+  ]
+}

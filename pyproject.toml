@@ -1,0 +1,47 @@
+[project]
+name = "quant-research-flask"
+version = "1.0.0"
+description = "QuantNeeti - quant research lab (Flask modular monolith)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# conftest.py bootstraps sys.path and hardens email/captcha modes;
+# keep the default import mode so package-less test modules resolve.
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [
+    "venv",
+    # Vendored third-party bundles. The previous entries here spelled the
+    # pre-vendor/ paths ("static/charting_library", "static/datafeeds") and so
+    # matched nothing; `static/` holds no Python at all today, and this covers
+    # it if that ever changes.
+    "static/vendor",
+    "cache",
+]
+
+[tool.ruff.lint]
+# Correctness rules (runtime errors, undefined names, ambiguous names,
+# f-string issues) plus unused-import/local hygiene.
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    # sys.path / env-var bootstrap must run before app imports (app.py,
+    # conftest.py, several workers) — structural pattern, not an error.
+    "E402",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# core/shared.py intentionally re-exports the pricing_config surface as the
+# single import source for blueprints; those bindings are "unused" by design.
+"core/shared.py" = ["F401"]
+
+[tool.mypy]
+# D6 rollout start: the pure-math engines are fully annotated and must STAY
+# clean. Widen `files` as more modules get annotated (services next).
+files = ["core/portfolio_engine.py", "core/pricing_engine.py"]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = true

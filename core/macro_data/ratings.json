@@ -1,0 +1,819 @@
+{
+ "seed_updated_at": "2026-08-15T20:00:00+00:00",
+ "ratings": [
+  {
+   "country": "Argentina",
+   "agencies": {
+    "sp": "B-",
+    "moodys": "Caa1",
+    "fitch": "CCC+",
+    "dbrs": "B (low)"
+   },
+   "consensus": "B-",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Australia",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Austria",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aa1",
+    "fitch": "AA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AA+",
+   "tier": "high"
+  },
+  {
+   "country": "Bahrain",
+   "agencies": {
+    "sp": "B",
+    "moodys": "B2",
+    "fitch": "B+",
+    "dbrs": null
+   },
+   "consensus": "B",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Bangladesh",
+   "agencies": {
+    "sp": "B+",
+    "moodys": "B2",
+    "fitch": "B+",
+    "dbrs": null
+   },
+   "consensus": "B+",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Belgium",
+   "agencies": {
+    "sp": "AA-",
+    "moodys": "A1",
+    "fitch": "A+",
+    "dbrs": "AA"
+   },
+   "consensus": "AA-",
+   "tier": "high"
+  },
+  {
+   "country": "Botswana",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Baa1",
+    "fitch": null,
+    "dbrs": null
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Brazil",
+   "agencies": {
+    "sp": "BB",
+    "moodys": "Ba1",
+    "fitch": "BB",
+    "dbrs": "BB"
+   },
+   "consensus": "BB",
+   "tier": "spec"
+  },
+  {
+   "country": "Bulgaria",
+   "agencies": {
+    "sp": "BBB+",
+    "moodys": "Baa1",
+    "fitch": "BBB+",
+    "dbrs": "BBB (high)"
+   },
+   "consensus": "BBB+",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Canada",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AA+",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Chile",
+   "agencies": {
+    "sp": "A",
+    "moodys": "A2",
+    "fitch": "A-",
+    "dbrs": "N/A"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "China",
+   "agencies": {
+    "sp": "A+",
+    "moodys": "A1",
+    "fitch": "A",
+    "dbrs": "A"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Colombia",
+   "agencies": {
+    "sp": "BB-",
+    "moodys": "Baa3",
+    "fitch": "BB+",
+    "dbrs": "BB (high)"
+   },
+   "consensus": "BB+",
+   "tier": "spec"
+  },
+  {
+   "country": "Croatia",
+   "agencies": {
+    "sp": "A",
+    "moodys": "A3",
+    "fitch": "A-",
+    "dbrs": "A"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Cyprus",
+   "agencies": {
+    "sp": "A-",
+    "moodys": "A3",
+    "fitch": "A-",
+    "dbrs": "A"
+   },
+   "consensus": "A-",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Czech Republic",
+   "agencies": {
+    "sp": "AA-",
+    "moodys": "Aa3",
+    "fitch": "AA-",
+    "dbrs": "AA"
+   },
+   "consensus": "AA-",
+   "tier": "high"
+  },
+  {
+   "country": "Denmark",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Egypt",
+   "agencies": {
+    "sp": "B",
+    "moodys": "Caa1",
+    "fitch": "B",
+    "dbrs": null
+   },
+   "consensus": "B",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Finland",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aa1",
+    "fitch": "AA",
+    "dbrs": "AA (high)"
+   },
+   "consensus": "AA+",
+   "tier": "high"
+  },
+  {
+   "country": "France",
+   "agencies": {
+    "sp": "A+",
+    "moodys": "Aa3",
+    "fitch": "A+",
+    "dbrs": "AA"
+   },
+   "consensus": "AA-",
+   "tier": "high"
+  },
+  {
+   "country": "Germany",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Greece",
+   "agencies": {
+    "sp": "BBB",
+    "moodys": "Baa3",
+    "fitch": "BBB",
+    "dbrs": "BBB"
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Hong Kong",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aa3",
+    "fitch": "AA-",
+    "dbrs": null
+   },
+   "consensus": "AA-",
+   "tier": "high"
+  },
+  {
+   "country": "Hungary",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Baa2",
+    "fitch": "BBB",
+    "dbrs": "BBB"
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Iceland",
+   "agencies": {
+    "sp": "A+",
+    "moodys": "A1",
+    "fitch": "A",
+    "dbrs": null
+   },
+   "consensus": "A+",
+   "tier": "upper-med"
+  },
+  {
+   "country": "India",
+   "agencies": {
+    "sp": "BBB",
+    "moodys": "Baa3",
+    "fitch": "BBB-",
+    "dbrs": "BBB"
+   },
+   "consensus": "BBB-",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Indonesia",
+   "agencies": {
+    "sp": "BBB",
+    "moodys": "Baa2",
+    "fitch": "BBB",
+    "dbrs": null
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Ireland",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aa3",
+    "fitch": "AA",
+    "dbrs": "AA"
+   },
+   "consensus": "AA",
+   "tier": "high"
+  },
+  {
+   "country": "Israel",
+   "agencies": {
+    "sp": "A",
+    "moodys": "Baa1",
+    "fitch": "A",
+    "dbrs": null
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Italy",
+   "agencies": {
+    "sp": "BBB+",
+    "moodys": "Baa2",
+    "fitch": "BBB+",
+    "dbrs": "A (low)"
+   },
+   "consensus": "BBB+",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Japan",
+   "agencies": {
+    "sp": "A+",
+    "moodys": "A1",
+    "fitch": "A",
+    "dbrs": "A (high)"
+   },
+   "consensus": "A+",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Jordan",
+   "agencies": {
+    "sp": "BB-",
+    "moodys": "Ba3",
+    "fitch": "BB-",
+    "dbrs": null
+   },
+   "consensus": "BB-",
+   "tier": "spec"
+  },
+  {
+   "country": "Kazakhstan",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Baa1",
+    "fitch": "BBB",
+    "dbrs": null
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Kenya",
+   "agencies": {
+    "sp": "B",
+    "moodys": "B3",
+    "fitch": "B-",
+    "dbrs": null
+   },
+   "consensus": "B-",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Latvia",
+   "agencies": {
+    "sp": "A",
+    "moodys": "A3",
+    "fitch": "A-",
+    "dbrs": "A"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Lithuania",
+   "agencies": {
+    "sp": "A",
+    "moodys": "A2",
+    "fitch": "A",
+    "dbrs": "A (high)"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Malaysia",
+   "agencies": {
+    "sp": "A-",
+    "moodys": "A3",
+    "fitch": "BBB+",
+    "dbrs": null
+   },
+   "consensus": "A-",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Malta",
+   "agencies": {
+    "sp": "A-",
+    "moodys": "A2",
+    "fitch": "A+",
+    "dbrs": "A (high)"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Mauritius",
+   "agencies": {
+    "sp": null,
+    "moodys": "Baa3",
+    "fitch": null,
+    "dbrs": null
+   },
+   "consensus": "BBB-",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Mexico",
+   "agencies": {
+    "sp": "BBB",
+    "moodys": "Baa3",
+    "fitch": "BBB-",
+    "dbrs": "BBB"
+   },
+   "consensus": "BBB-",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Morocco",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Ba1",
+    "fitch": "BB+",
+    "dbrs": null
+   },
+   "consensus": "BB+",
+   "tier": "spec"
+  },
+  {
+   "country": "Namibia",
+   "agencies": {
+    "sp": null,
+    "moodys": "B1",
+    "fitch": "BB-",
+    "dbrs": null
+   },
+   "consensus": "B+",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Netherlands",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "New Zealand",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aaa",
+    "fitch": "AA+",
+    "dbrs": "AAA"
+   },
+   "consensus": "AA+",
+   "tier": "high"
+  },
+  {
+   "country": "Nigeria",
+   "agencies": {
+    "sp": "B",
+    "moodys": "B3",
+    "fitch": "B",
+    "dbrs": null
+   },
+   "consensus": "B",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Norway",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Pakistan",
+   "agencies": {
+    "sp": "B-",
+    "moodys": "Caa1",
+    "fitch": "B-",
+    "dbrs": null
+   },
+   "consensus": "B-",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Perù",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Baa1",
+    "fitch": "BBB",
+    "dbrs": "N/A"
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Philippines",
+   "agencies": {
+    "sp": "BBB+",
+    "moodys": "Baa2",
+    "fitch": "BBB",
+    "dbrs": null
+   },
+   "consensus": "BBB",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Poland",
+   "agencies": {
+    "sp": "A-",
+    "moodys": "A2",
+    "fitch": "A-",
+    "dbrs": "A"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Portugal",
+   "agencies": {
+    "sp": "A+",
+    "moodys": "A3",
+    "fitch": "A",
+    "dbrs": "A (high)"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Qatar",
+   "agencies": {
+    "sp": "AA",
+    "moodys": "Aa2",
+    "fitch": "AA",
+    "dbrs": null
+   },
+   "consensus": "AA",
+   "tier": "high"
+  },
+  {
+   "country": "Romania",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Baa3",
+    "fitch": "BBB-",
+    "dbrs": "BB (high)"
+   },
+   "consensus": "BBB-",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Russia",
+   "agencies": {
+    "sp": "NR",
+    "moodys": "NR",
+    "fitch": "NR",
+    "dbrs": null
+   },
+   "consensus": null,
+   "tier": "unknown"
+  },
+  {
+   "country": "Serbia",
+   "agencies": {
+    "sp": "BBB-",
+    "moodys": "Ba2",
+    "fitch": "BB+",
+    "dbrs": null
+   },
+   "consensus": "BB+",
+   "tier": "spec"
+  },
+  {
+   "country": "Singapore",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Slovakia",
+   "agencies": {
+    "sp": "A",
+    "moodys": "A3",
+    "fitch": "A-",
+    "dbrs": "A (low)"
+   },
+   "consensus": "A-",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Slovenia",
+   "agencies": {
+    "sp": "AA",
+    "moodys": "A2",
+    "fitch": "A+",
+    "dbrs": "AA (low)"
+   },
+   "consensus": "AA-",
+   "tier": "high"
+  },
+  {
+   "country": "South Africa",
+   "agencies": {
+    "sp": "BB",
+    "moodys": "Ba2",
+    "fitch": "BB-",
+    "dbrs": null
+   },
+   "consensus": "BB",
+   "tier": "spec"
+  },
+  {
+   "country": "South Korea",
+   "agencies": {
+    "sp": "AA",
+    "moodys": "Aa2",
+    "fitch": "AA-",
+    "dbrs": null
+   },
+   "consensus": "AA",
+   "tier": "high"
+  },
+  {
+   "country": "Spain",
+   "agencies": {
+    "sp": "A+",
+    "moodys": "A3",
+    "fitch": "A",
+    "dbrs": "A (high)"
+   },
+   "consensus": "A",
+   "tier": "upper-med"
+  },
+  {
+   "country": "Sri Lanka",
+   "agencies": {
+    "sp": "CCC+",
+    "moodys": "Caa1",
+    "fitch": "CCC+",
+    "dbrs": null
+   },
+   "consensus": "CCC+",
+   "tier": "junk"
+  },
+  {
+   "country": "Sweden",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Switzerland",
+   "agencies": {
+    "sp": "AAA",
+    "moodys": "Aaa",
+    "fitch": "AAA",
+    "dbrs": "AAA"
+   },
+   "consensus": "AAA",
+   "tier": "prime"
+  },
+  {
+   "country": "Taiwan",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aa3",
+    "fitch": "AA",
+    "dbrs": null
+   },
+   "consensus": "AA",
+   "tier": "high"
+  },
+  {
+   "country": "Thailand",
+   "agencies": {
+    "sp": "BBB+",
+    "moodys": "Baa1",
+    "fitch": "BBB+",
+    "dbrs": null
+   },
+   "consensus": "BBB+",
+   "tier": "lower-med"
+  },
+  {
+   "country": "Turkey",
+   "agencies": {
+    "sp": "BB-",
+    "moodys": "Ba3",
+    "fitch": "B+",
+    "dbrs": "BB (high)"
+   },
+   "consensus": "BB-",
+   "tier": "spec"
+  },
+  {
+   "country": "Uganda",
+   "agencies": {
+    "sp": "B-",
+    "moodys": "B3",
+    "fitch": "B",
+    "dbrs": null
+   },
+   "consensus": "B-",
+   "tier": "high-spec"
+  },
+  {
+   "country": "Ukraine",
+   "agencies": {
+    "sp": "CCC+",
+    "moodys": "Ca",
+    "fitch": "RD",
+    "dbrs": null
+   },
+   "consensus": "CCC",
+   "tier": "junk"
+  },
+  {
+   "country": "United Kingdom",
+   "agencies": {
+    "sp": "AA",
+    "moodys": "Aa3",
+    "fitch": "AA-",
+    "dbrs": "AA"
+   },
+   "consensus": "AA-",
+   "tier": "high"
+  },
+  {
+   "country": "United States",
+   "agencies": {
+    "sp": "AA+",
+    "moodys": "Aa1",
+    "fitch": "AA+",
+    "dbrs": "AAA"
+   },
+   "consensus": "AA+",
+   "tier": "high"
+  },
+  {
+   "country": "Venezuela",
+   "agencies": {
+    "sp": "N/A",
+    "moodys": "C",
+    "fitch": "RD",
+    "dbrs": null
+   },
+   "consensus": "C",
+   "tier": "junk"
+  },
+  {
+   "country": "Vietnam",
+   "agencies": {
+    "sp": "BB+",
+    "moodys": "Ba2",
+    "fitch": "BB+",
+    "dbrs": null
+   },
+   "consensus": "BB+",
+   "tier": "spec"
+  },
+  {
+   "country": "Zambia",
+   "agencies": {
+    "sp": "CCC+",
+    "moodys": "Caa2",
+    "fitch": "B-",
+    "dbrs": null
+   },
+   "consensus": "CCC+",
+   "tier": "junk"
+  }
+ ]
+}

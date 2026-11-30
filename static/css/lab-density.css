@@ -1,0 +1,210 @@
+/* Lab density overrides loaded after styles.css. */
+
+#app-shell {
+  /* density tokens */
+  --d-fs-base: 12.5px;
+  --d-fs-sm: 11px;
+  --d-fs-xs: 10px;
+  --d-fs-h1: 17px;
+  --d-fs-kpi: 16px;
+  --d-pad-btn: 4px 10px;
+  --d-pad-field: 4px 8px;
+  --d-pad-card: 10px 12px;
+  --d-cell-pad: 4px 8px;
+  --d-gap: 8px;
+  --d-sidebar-w: 190px;
+
+  /* Inherited text scale: bare (unstyled) text inherits body's 16px; drop the
+     whole shell to the terminal base so every inheriting element shrinks. */
+  font-size: var(--d-fs-base);
+}
+
+/* ── Shell ── */
+#app-shell .main { padding: 12px; gap: 8px; }
+#app-shell .grid { gap: var(--d-gap); }
+#app-shell .g-main { margin-top: 8px; }
+#app-shell .dashboard-upper,
+#app-shell .dashboard-lower { margin-top: 8px; }
+
+/* ── Page header ── */
+#app-shell .topbar h2 { font-size: var(--d-fs-h1); }
+#app-shell .topbar p { margin-top: 4px; font-size: 12px; }
+#app-shell .topbar-actions { gap: 8px; }
+#app-shell .account-label { font-size: 11.5px; }
+#app-shell .help-icon { width: 26px; height: 26px; font-size: 13px; }
+#app-shell .status { min-width: 90px; padding: 4px 8px; font-size: 11.5px; }
+
+/* ── Cards ── */
+#app-shell .card { padding: var(--d-pad-card); }
+#app-shell .card h3 { margin: 0 0 4px; font-size: 13.5px; }
+#app-shell .card h4 { margin: 0 0 4px; font-size: 12px; }
+#app-shell .card p { margin: 0 0 8px; font-size: 11.5px; line-height: 1.5; }
+#app-shell .helper-copy { margin-top: 6px; font-size: 11.5px; }
+#app-shell .eyebrow { margin-bottom: 4px; font-size: var(--d-fs-xs); letter-spacing: .1em; }
+#app-shell .empty-state { margin-top: 8px; padding: 12px; }
+#app-shell .empty-state h3 { font-size: 13.5px; }
+
+/* ── Metrics ── */
+#app-shell .metric { padding: 8px 10px; }
+#app-shell .metric .label { margin-bottom: 4px; font-size: var(--d-fs-xs); }
+#app-shell .metric .value { font-size: var(--d-fs-kpi); }
+#app-shell .metric .note { margin-top: 4px; font-size: 11px; }
+#app-shell .metric-row { margin-top: 8px; }
+#app-shell .metrics-grid { gap: 6px; }
+#app-shell .metrics-grid .metric { padding: 6px 8px; }
+#app-shell .metrics-grid .metric .label { margin-bottom: 2px; }
+#app-shell .metrics-grid .metric .value { font-size: 15px; }
+#app-shell .metrics-grid .metric .note { margin-top: 2px; }
+
+/* ── Asset overview / price statistics panels ── */
+#app-shell .asset-identity { gap: 4px; margin-bottom: 8px; }
+#app-shell .asset-name { font-size: 14.5px; }
+#app-shell .asset-badges { gap: 4px; }
+#app-shell .chip { padding: 1px 6px; font-size: 10px; }
+#app-shell .chip.change { font-size: 11px; }
+#app-shell .profile-row { padding: 4px 0; }
+#app-shell .profile-row > span:first-child { font-size: var(--d-fs-xs); }
+#app-shell .profile-row .mono { font-size: 11.5px; }
+#app-shell .range-block { margin-top: 8px; }
+#app-shell .range-block .note { margin-top: 4px; font-size: 10.5px; }
+#app-shell .stats-headline { gap: 8px; margin: 0 0 8px; }
+#app-shell .stats-headline .value { font-size: 22px; }
+#app-shell .perf-chips { gap: 4px; margin-bottom: 8px; }
+#app-shell .perf-chip { padding: 4px 2px; }
+#app-shell .perf-chip span { font-size: 9.5px; }
+#app-shell .perf-chip b { font-size: 11px; }
+#app-shell .ast-grid { gap: 6px; }
+#app-shell .ast-grid .metric { padding: 6px 8px; }
+#app-shell .ast-grid .metric .label { margin-bottom: 2px; font-size: var(--d-fs-xs); }
+#app-shell .ast-grid .metric .value { font-size: 15px; }
+#app-shell .ast-grid .metric .note { margin-top: 2px; font-size: 10.5px; }
+
+/* ── Form fields ── */
+#app-shell .field { gap: 4px; }
+#app-shell .field label { font-size: var(--d-fs-xs); }
+#app-shell .field input,
+#app-shell .field select { padding: var(--d-pad-field); font-size: var(--d-fs-base); }
+#app-shell .field-grid,
+#app-shell .field-grid-3 { gap: var(--d-gap); margin-top: 8px; }
+#app-shell select option { padding: 4px 6px; }
+
+/* ── Buttons ── */
+#app-shell .btn { padding: var(--d-pad-btn); font-size: 12px; }
+#app-shell .btn.small { padding: 3px 8px; font-size: var(--d-fs-sm); }
+#app-shell .btn-link { padding: 3px 0; font-size: 11.5px; }
+#app-shell .icon-btn { width: 26px; height: 26px; font-size: 16px; }
+#app-shell .settings-icon { width: 26px; height: 26px; }
+#app-shell .actions { gap: 8px; margin-top: 8px; }
+#app-shell .card-header-actions { gap: 8px; }
+
+/* ── Tables & tabs ── */
+#app-shell th,
+#app-shell td { padding: var(--d-cell-pad); font-size: var(--d-fs-base); }
+#app-shell th { font-size: var(--d-fs-xs); }
+#app-shell .tabs { gap: 6px; margin: 8px 0; }
+#app-shell .tab { padding: 4px 8px; font-size: 11.5px; }
+#app-shell .table-wrap { margin-top: 8px; }
+#app-shell .explain-list { gap: 8px; margin-top: 8px; }
+#app-shell .explain-list div { padding: 8px; }
+#app-shell .explain-list span { font-size: 11.5px; }
+#app-shell .error { margin-top: 8px; padding: 6px 8px; font-size: 12px; }
+#app-shell .model-card { padding: 8px; margin-bottom: 6px; }
+
+/* ── Workspace tabs (Backtesting / Portfolio) ── */
+#app-shell .workspace-tabs { gap: 6px; }
+#app-shell .workspace-tab { padding: 4px 10px; font-size: 12px; }
+
+/* ── Rule rows (strategy builder) ── */
+#app-shell .rule-row { gap: 8px; padding: 8px; }
+#app-shell .rule-row select,
+#app-shell .rule-row input { padding: 4px 8px; font-size: 12px; }
+
+/* ── Charts ── */
+#app-shell .chart { height: 220px; margin-top: 8px; }
+#app-shell .dashboard-upper .chart { height: 360px; }
+#app-shell .dashboard-lower .chart { height: 260px; }
+
+/* ── Tooltips ── */
+#app-shell .info-icon::after { padding: 5px 8px; font-size: 10.5px; width: 200px; }
+
+/* ── Modals & popups ── */
+#app-shell .modal-head { gap: 8px; margin-bottom: 8px; }
+#app-shell .modal-head h3 { font-size: 14px; }
+#app-shell .custom-popup-card { padding: 14px; gap: 10px; }
+#app-shell .custom-popup-title { font-size: 14px; }
+#app-shell .custom-popup-body { gap: 8px; }
+#app-shell .custom-popup-field input,
+#app-shell .custom-popup-field textarea { padding: 5px 8px; font-size: var(--d-fs-base); }
+
+/* ── Responsive mirrors (ID specificity would otherwise beat the
+     class-level media rules in styles.css) ── */
+@media (max-width: 1100px) {
+  #app-shell .dashboard-upper .chart { height: 300px; }
+  #app-shell .dashboard-lower .chart { height: 240px; }
+}
+@media (max-width: 700px) {
+  #app-shell .main { padding: 8px; }
+  #app-shell .chart { height: 200px; }
+  #app-shell .dashboard-upper .chart { height: 280px; }
+  #app-shell .dashboard-lower .chart { height: 200px; }
+}
+
+/* ── Corner radius: 2px on every corner of /lab (user mandate) ──
+   body-scope is safe: this sheet loads only via index.html, which only
+   /lab renders. The !important beats the !important rules in index.css /
+   styles.css, the inline style= radii in templates, and JS-injected inline
+   radii. Anything that must stay round goes in the preserve rules below. */
+body, body *, body *::before, body *::after {
+  border-radius: 2px !important;
+}
+
+/* Intentional circles — status dots, spinner, avatars (keep round) */
+body .help-icon,
+body .btn.loading::before,
+body .toast-icon,
+body .bf-unsaved .bf-dirty-dot,
+body .ai-crafting-dot,
+body .spinner,
+body .news-stat-chip .stat-dot,
+body .news-live-dot,
+body .ticker-header-badge .live-dot,
+body .ticker-item .stat-dot,
+body .wl-empty-icon,
+body .watchlist-info-banner .banner-icon,
+body .pill-dot,
+body #macro .macro-live-dot { border-radius: 50% !important; }
+
+/* Pill-shaped elements — progress bar, count badges */
+body .pf-progress,
+body .wl-group-count { border-radius: 999px !important; }
+
+/* Sidebar toggle is a circle only on mobile — mirrors its original rule
+   in styles.css (border-radius: 50% under max-width: 650px) */
+@media (max-width: 650px) {
+  body .app-shell:not(.sidebar-collapsed) .sidebar-toggle-btn {
+    border-radius: 50% !important;
+  }
+}
+
+/* ── !important resistors ──
+   These selectors carry border-radius !important in styles.css, so the
+   universal sweep above (lower specificity) cannot override them. Mirrored
+   here with a body prefix: higher specificity wins regardless of order.
+   .badge is shared with public pages (landing/pricing/admin/auth) and keeps
+   its 4px there — this mirror applies only where this sheet loads (/lab). */
+body .ts-symbol-bar,
+body .badge,
+body .tag-btn,
+body .ts-workspace-container,
+body .ts-workspace-tabs .tab,
+body .toggle-switch-group,
+body .toggle-btn,
+body .mcmc-config-panel,
+body .btn-workflow,
+body .chart-card { border-radius: 2px !important; }
+
+/* Mobile sidebar nav-btn carries 6px !important in styles.css
+   (inside the same max-width: 700px block) */
+@media (max-width: 700px) {
+  body .nav-btn { border-radius: 2px !important; }
+}

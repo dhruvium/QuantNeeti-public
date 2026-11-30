@@ -1,0 +1,285 @@
+{
+ "seed_updated_at": "2026-08-15T20:00:00+00:00",
+ "yields": [
+  {
+   "country": "Turkey",
+   "code": "TR",
+   "yield_10y": 35.11,
+   "vs_us_bp": 3042.2,
+   "vs_ger_bp": 3191.1,
+   "yield_2y": 41.26,
+   "yield_5y": 39.055,
+   "curve": {
+    "spread_10_2_bp": -615.0,
+    "spread_5_2_bp": -220.5,
+    "spread_2_1_bp": 346.6
+   }
+  },
+  {
+   "country": "Egypt",
+   "code": "EG",
+   "yield_10y": 23.0,
+   "vs_us_bp": 1831.2,
+   "vs_ger_bp": 1980.1,
+   "yield_2y": 24.79,
+   "yield_5y": 23.25,
+   "curve": {
+    "spread_10_2_bp": -179.0,
+    "spread_5_2_bp": -154.0,
+    "spread_2_1_bp": -49.0
+   }
+  },
+  {
+   "country": "Nigeria",
+   "code": "NG",
+   "yield_10y": 17.326,
+   "vs_us_bp": 1263.8,
+   "vs_ger_bp": 1412.7,
+   "yield_2y": 17.061,
+   "yield_5y": 17.244,
+   "curve": {
+    "spread_10_2_bp": 26.5,
+    "spread_5_2_bp": 18.3,
+    "spread_2_1_bp": -3.8
+   }
+  },
+  {
+   "country": "Zambia",
+   "code": "ZM",
+   "yield_10y": 16.81,
+   "vs_us_bp": 1212.2,
+   "vs_ger_bp": 1361.1,
+   "yield_2y": 13.79,
+   "yield_5y": 15.26,
+   "curve": {
+    "spread_10_2_bp": 302.0,
+    "spread_5_2_bp": 147.0,
+    "spread_2_1_bp": 208.9
+   }
+  },
+  {
+   "country": "Russia",
+   "code": "RU",
+   "yield_10y": 15.722,
+   "vs_us_bp": 1103.4,
+   "vs_ger_bp": 1252.3,
+   "yield_2y": 14.402,
+   "yield_5y": 15.451,
+   "curve": {
+    "spread_10_2_bp": 132.0,
+    "spread_5_2_bp": 104.9,
+    "spread_2_1_bp": 74.6
+   }
+  },
+  {
+   "country": "Uganda",
+   "code": "UG",
+   "yield_10y": 15.49,
+   "vs_us_bp": 1080.2,
+   "vs_ger_bp": 1229.1,
+   "yield_2y": 12.402,
+   "yield_5y": 14.26,
+   "curve": {
+    "spread_10_2_bp": 308.8,
+    "spread_5_2_bp": 185.8,
+    "spread_2_1_bp": 16.8
+   }
+  },
+  {
+   "country": "Brazil",
+   "code": "BR",
+   "yield_10y": 14.905,
+   "vs_us_bp": 1021.7,
+   "vs_ger_bp": 1170.6,
+   "yield_2y": 14.198,
+   "yield_5y": 14.765,
+   "curve": {
+    "spread_10_2_bp": 70.7,
+    "spread_5_2_bp": 56.7,
+    "spread_2_1_bp": 48.3
+   }
+  },
+  {
+   "country": "Kazakhstan",
+   "code": "KZ",
+   "yield_10y": 14.117,
+   "vs_us_bp": 942.9,
+   "vs_ger_bp": 1091.8,
+   "yield_2y": 15.757,
+   "yield_5y": 14.828,
+   "curve": {
+    "spread_10_2_bp": -164.0,
+    "spread_5_2_bp": -92.9,
+    "spread_2_1_bp": -36.8
+   }
+  },
+  {
+   "country": "Kenya",
+   "code": "KE",
+   "yield_10y": 12.49,
+   "vs_us_bp": 780.2,
+   "vs_ger_bp": 929.1,
+   "yield_2y": 9.421,
+   "yield_5y": 9.53,
+   "curve": {
+    "spread_10_2_bp": 306.9,
+    "spread_5_2_bp": 10.9,
+    "spread_2_1_bp": 96.0
+   }
+  },
+  {
+   "country": "Sri Lanka",
+   "code": "LK",
+   "yield_10y": 12.312,
+   "vs_us_bp": 762.4,
+   "vs_ger_bp": 911.3,
+   "yield_2y": 10.277,
+   "yield_5y": 11.186,
+   "curve": {
+    "spread_10_2_bp": 203.5,
+    "spread_5_2_bp": 90.9,
+    "spread_2_1_bp": 51.1
+   }
+  },
+  {
+   "country": "Pakistan",
+   "code": "PK",
+   "yield_10y": 11.961,
+   "vs_us_bp": 727.3,
+   "vs_ger_bp": 876.2,
+   "yield_2y": 11.944,
+   "yield_5y": 11.713,
+   "curve": {
+    "spread_10_2_bp": 1.7,
+    "spread_5_2_bp": -23.1,
+    "spread_2_1_bp": -7.7
+   }
+  },
+  {
+   "country": "Colombia",
+   "code": "CO",
+   "yield_10y": 11.827,
+   "vs_us_bp": 713.9,
+   "vs_ger_bp": 862.8,
+   "yield_2y": 12.191,
+   "yield_5y": 12.041,
+   "curve": {
+    "spread_10_2_bp": -36.4,
+    "spread_5_2_bp": -15.0,
+    "spread_2_1_bp": -3.6
+   }
+  },
+  {
+   "country": "Botswana",
+   "code": "BW",
+   "yield_10y": 10.688,
+   "vs_us_bp": 600.0,
+   "vs_ger_bp": 748.9,
+   "yield_2y": null,
+   "yield_5y": null,
+   "curve": {
+    "spread_10_2_bp": null,
+    "spread_5_2_bp": null,
+    "spread_2_1_bp": null
+   }
+  },
+  {
+   "country": "Ukraine",
+   "code": "UA",
+   "yield_10y": 10.625,
+   "vs_us_bp": 593.7,
+   "vs_ger_bp": 742.6,
+   "yield_2y": 23.05,
+   "yield_5y": 17.65,
+   "curve": {
+    "spread_10_2_bp": -1242.5,
+    "spread_5_2_bp": -540.0,
+    "spread_2_1_bp": -270.0
+   }
+  },
+  {
+   "country": "Bangladesh",
+   "code": "BD",
+   "yield_10y": 10.27,
+   "vs_us_bp": 558.2,
+   "vs_ger_bp": 707.1,
+   "yield_2y": 9.42,
+   "yield_5y": 9.38,
+   "curve": {
+    "spread_10_2_bp": 85.0,
+    "spread_5_2_bp": -4.0,
+    "spread_2_1_bp": 6.0
+   }
+  },
+  {
+   "country": "Namibia",
+   "code": "NA",
+   "yield_10y": 10.22,
+   "vs_us_bp": 553.2,
+   "vs_ger_bp": 702.1,
+   "yield_2y": 7.88,
+   "yield_5y": 8.74,
+   "curve": {
+    "spread_10_2_bp": 234.0,
+    "spread_5_2_bp": 86.0,
+    "spread_2_1_bp": 26.5
+   }
+  },
+  {
+   "country": "Jordan",
+   "code": "JO",
+   "yield_10y": 9.51,
+   "vs_us_bp": 482.2,
+   "vs_ger_bp": 631.1,
+   "yield_2y": null,
+   "yield_5y": null,
+   "curve": {
+    "spread_10_2_bp": null,
+    "spread_5_2_bp": null,
+    "spread_2_1_bp": null
+   }
+  },
+  {
+   "country": "Bahrain",
+   "code": "BH",
+   "yield_10y": 9.423,
+   "vs_us_bp": 473.5,
+   "vs_ger_bp": 622.4,
+   "yield_2y": 5.823,
+   "yield_5y": 7.173,
+   "curve": {
+    "spread_10_2_bp": 360.0,
+    "spread_5_2_bp": 135.0,
+    "spread_2_1_bp": 36.4
+   }
+  },
+  {
+   "country": "Mexico",
+   "code": "MX",
+   "yield_10y": 9.154,
+   "vs_us_bp": 446.6,
+   "vs_ger_bp": 595.5,
+   "yield_2y": 7.415,
+   "yield_5y": 8.417,
+   "curve": {
+    "spread_10_2_bp": 173.9,
+    "spread_5_2_bp": 100.2,
+    "spread_2_1_bp": 33.4
+   }
+  },
+  {
+   "country": "South Africa",
+   "code": "ZA",
+   "yield_10y": 8.595,
+   "vs_us_bp": 390.7,
+   "vs_ger_bp": 539.6,
+   "yield_2y": 7.07,
+   "yield_5y": 7.945,
+   "curve": {
+    "spread_10_2_bp": 152.5,
+    "spread_5_2_bp": 87.5,
+    "spread_2_1_bp": 29.1
+   }
+  }
+ ]
+}

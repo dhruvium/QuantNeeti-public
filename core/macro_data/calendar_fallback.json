@@ -1,0 +1,60 @@
+{
+ "seed_updated_at": "2026-09-16T00:00:00+00:00",
+ "events": [
+  {
+   "date": "2026-10-02",
+   "time": "12:30",
+   "currency": "US",
+   "region": "United States",
+   "name": "Non-Farm Employment Change",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "impact": "high"
+  },
+  {
+   "date": "2026-10-28",
+   "time": "18:00",
+   "currency": "US",
+   "region": "United States",
+   "name": "FOMC Statement and Rate Decision",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "impact": "high"
+  },
+  {
+   "date": "2026-11-06",
+   "time": "13:30",
+   "currency": "US",
+   "region": "United States",
+   "name": "Non-Farm Employment Change",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "impact": "high"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "13:30",
+   "currency": "US",
+   "region": "United States",
+   "name": "Non-Farm Employment Change",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "impact": "high"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "19:00",
+   "currency": "US",
+   "region": "United States",
+   "name": "FOMC Statement and Rate Decision",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "impact": "high"
+  }
+ ]
+}

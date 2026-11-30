@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="csp-nonce" content="{{ csp_nonce }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | QuantNeeti Public</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='images/favicon-96x96.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+  <style>
+    .nf-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .nf-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+               box-shadow: var(--shadow); max-width: 560px; width: 100%; padding: 48px 40px; text-align: center; }
+    .nf-code { font-family: var(--mono); font-size: 64px; font-weight: 800; letter-spacing: 2px;
+               background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text;
+               background-clip: text; color: transparent; margin: 0 0 8px; }
+    .nf-card h1 { font-size: 22px; margin: 0 0 10px; color: var(--text); }
+    .nf-card p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 28px; }
+    .nf-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .nf-actions a { display: inline-block; padding: 10px 20px; border-radius: 6px; font-size: 14px;
+                    font-weight: 600; text-decoration: none; border: 1px solid var(--line-2); color: var(--text);
+                    transition: border-color .15s ease, background .15s ease; }
+    .nf-actions a:hover { border-color: var(--cyan); background: rgba(37, 99, 235, .08); }
+    .nf-actions a.nf-primary { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+    .nf-actions a.nf-primary:hover { background: var(--cyan-deep); }
+  </style>
+</head>
+<body>
+  <main class="nf-wrap">
+    <div class="nf-card">
+      <p class="nf-code">404</p>
+      <h1>This page doesn't exist</h1>
+      <p>The address may be mistyped, or this route is not included in the local workbench edition.</p>
+      <div class="nf-actions">
+        <a class="nf-primary" href="/">Back to Workbench</a>
+        <a href="https://www.quantneeti.com/knowledge-base" target="_blank" rel="noopener">Knowledge Base</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

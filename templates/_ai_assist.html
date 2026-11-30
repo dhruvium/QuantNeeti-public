@@ -1,0 +1,46 @@
+{# Shared AI Assist macro component driven by initAIAssist().
+
+   Element ids are derived from `prefix`, e.g. prefix='nl' → #nl-text,
+   #nl-run, #nl-progress, #nl-thread, #nl-answer, #nl-result.
+   The controller relocates #<prefix>-progress so feedback always appears
+   chronologically: below the run button for a fresh prompt, below the
+   user's answer while a follow-up is being processed.
+#}
+{% macro ai_assist(prefix, title='', subtitle='', placeholder='Describe what you want the AI to build…', run_label='Run with AI', note='', hint='The AI is working through a multi-stage pipeline. This usually takes 15–60 seconds.', rows=3) %}
+<div id="{{ prefix }}-box" class="ai-assist">
+  {% if title %}
+  <div class="ai-assist-head">
+    <div>
+      <span class="eyebrow">{{ title }}</span>
+      {% if subtitle %}<p class="ai-assist-sub">{{ subtitle }}</p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  <div class="ai-assist-actions">
+    <textarea id="{{ prefix }}-text" rows="{{ rows }}" placeholder="{{ placeholder }}"></textarea>
+    <button type="button" class="btn green-btn ai-assist-run" id="{{ prefix }}-run">
+      <span class="ai-assist-run-icon" aria-hidden="true"></span><span class="ai-assist-run-label">{{ run_label }}</span>
+    </button>
+  </div>
+  {% if note %}<p class="ai-assist-note">{{ note }}</p>{% endif %}
+
+  <div id="{{ prefix }}-progress" class="ai-crafting" hidden role="status" aria-live="polite">
+    <div class="ai-crafting-row">
+      <span class="ai-crafting-dot" aria-hidden="true"></span>
+      <span id="{{ prefix }}-progress-status" class="ai-crafting-status">Working…</span>
+      <span id="{{ prefix }}-progress-timer" class="ai-crafting-timer mono">0s</span>
+    </div>
+    <div class="ai-crafting-track" aria-hidden="true"><div class="ai-crafting-shimmer"></div></div>
+    <p class="ai-crafting-hint">{{ hint }}</p>
+  </div>
+
+  <div id="{{ prefix }}-thread" class="ai-thread" hidden></div>
+
+  <div id="{{ prefix }}-answer-row" class="ai-answer-row" hidden>
+    <input id="{{ prefix }}-answer" type="text" placeholder="Type your answer and press Enter…" autocomplete="off">
+    <button type="button" class="btn small primary" id="{{ prefix }}-answer-send">Send Answer</button>
+  </div>
+
+  <div id="{{ prefix }}-result" class="ai-result" hidden></div>
+</div>
+{% endmacro %}

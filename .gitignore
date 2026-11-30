@@ -1,0 +1,56 @@
+# Byte-compiled / optimized / runtime files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & Dependencies
+venv/
+.venv/
+env/
+ENV/
+
+# Caches & Test Artifacts
+cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.tox/
+
+# Proprietary Third-Party Assets (never commit)
+static/vendor/charting_library/
+
+# Environment & Secret Overrides
+.env
+.env.*
+!.env.example
+
+# Databases & Backups
+instance/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+*.db
+*.db-shm
+*.db-wal
+backups/
+
+# Logs & Transient Eval Artifacts
+*.log
+evals/nl_ast/reports/
+
+# Operating System & IDE Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

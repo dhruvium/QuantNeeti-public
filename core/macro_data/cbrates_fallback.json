@@ -1,0 +1,96 @@
+{
+ "seed_updated_at": "2026-08-15T20:00:00+00:00",
+ "rates": [
+  {
+   "country": "United States",
+   "code": "US",
+   "rate": 3.75,
+   "chg_bp": -25.0,
+   "updated": "Dec/25"
+  },
+  {
+   "country": "Euro Area",
+   "code": "EU",
+   "rate": 1.9,
+   "chg_bp": -25,
+   "updated": "Jun/26"
+  },
+  {
+   "country": "United Kingdom",
+   "code": "GB",
+   "rate": 3.75,
+   "chg_bp": -25.0,
+   "updated": "Dec/25"
+  },
+  {
+   "country": "Japan",
+   "code": "JP",
+   "rate": 1.0,
+   "chg_bp": 25.0,
+   "updated": "Jun/26"
+  },
+  {
+   "country": "China",
+   "code": "CN",
+   "rate": 3.0,
+   "chg_bp": -10.0,
+   "updated": "May/25"
+  },
+  {
+   "country": "Australia",
+   "code": "AU",
+   "rate": 4.35,
+   "chg_bp": 25.0,
+   "updated": "May/26"
+  },
+  {
+   "country": "Canada",
+   "code": "CA",
+   "rate": 2.25,
+   "chg_bp": -25.0,
+   "updated": "Oct/25"
+  },
+  {
+   "country": "India",
+   "code": "IN",
+   "rate": 5.25,
+   "chg_bp": -25.0,
+   "updated": "Dec/25"
+  },
+  {
+   "country": "Switzerland",
+   "code": "CH",
+   "rate": 0.0,
+   "chg_bp": -25.0,
+   "updated": "Jun/25"
+  },
+  {
+   "country": "Mexico",
+   "code": "MX",
+   "rate": 6.5,
+   "chg_bp": -25.0,
+   "updated": "May/26"
+  },
+  {
+   "country": "Brazil",
+   "code": "BR",
+   "rate": 14.25,
+   "chg_bp": -25.0,
+   "updated": "Jun/26"
+  },
+  {
+   "country": "South Korea",
+   "code": "KR",
+   "rate": 2.5,
+   "chg_bp": -25.0,
+   "updated": "May/25"
+  },
+  {
+   "country": "Russia",
+   "code": "RU",
+   "rate": 14.25,
+   "chg_bp": -25.0,
+   "updated": "Jun/26"
+  }
+ ]
+}
